@@ -1,0 +1,58 @@
+08:10:17 device cuda Tesla T4
+08:11:33 embedding 16540 train and 200 test images with openai/clip-vit-large-patch14
+08:16:32 raw shapes (16540, 4, 17, 100) (200, 80, 17, 100) times -0.2 -> 0.79
+08:16:32 subject 1 loaded (16540, 17, 100) (200, 17, 100)
+08:17:39 subject 2 loaded (16540, 17, 100) (200, 17, 100)
+08:18:38 subject 3 loaded (16540, 17, 100) (200, 17, 100)
+08:19:43 subject 4 loaded (16540, 17, 100) (200, 17, 100)
+08:20:45 subject 5 loaded (16540, 17, 100) (200, 17, 100)
+08:21:49 subject 6 loaded (16540, 17, 100) (200, 17, 100)
+08:22:50 subject 7 loaded (16540, 17, 100) (200, 17, 100)
+08:23:54 subject 8 loaded (16540, 17, 100) (200, 17, 100)
+08:25:00 subject 9 loaded (16540, 17, 100) (200, 17, 100)
+08:26:01 subject 10 loaded (16540, 17, 100) (200, 17, 100)
+08:26:01 channels ['Pz', 'P3', 'P7', 'O1', 'Oz', 'O2', 'P4', 'P8', 'P1', 'P5', 'PO7', 'PO3', 'POz', 'PO4', 'PO8', 'P6', 'P2']
+08:27:10 [intra s1] stopped at epoch 146, best val loss 5.885
+08:27:10 intra s1 {'image_top1': 8.5, 'image_top5': 26.0, 'text_top1': 3.0, 'text_top5': 10.5}
+08:28:15 [intra s2] stopped at epoch 141, best val loss 5.888
+08:28:15 intra s2 {'image_top1': 6.5, 'image_top5': 22.5, 'text_top1': 1.0, 'text_top5': 11.0}
+08:29:20 [intra s3] stopped at epoch 143, best val loss 5.935
+08:29:20 intra s3 {'image_top1': 10.0, 'image_top5': 29.0, 'text_top1': 5.0, 'text_top5': 11.5}
+08:30:26 [intra s4] stopped at epoch 143, best val loss 5.693
+08:30:26 intra s4 {'image_top1': 9.5, 'image_top5': 29.0, 'text_top1': 3.0, 'text_top5': 12.5}
+08:31:23 [intra s5] stopped at epoch 123, best val loss 5.985
+08:31:23 intra s5 {'image_top1': 5.0, 'image_top5': 21.5, 'text_top1': 2.5, 'text_top5': 9.5}
+08:32:26 [intra s6] stopped at epoch 136, best val loss 5.796
+08:32:26 intra s6 {'image_top1': 10.5, 'image_top5': 27.5, 'text_top1': 1.5, 'text_top5': 7.0}
+08:33:27 [intra s7] stopped at epoch 133, best val loss 5.745
+08:33:27 intra s7 {'image_top1': 7.500000476837158, 'image_top5': 36.0, 'text_top1': 3.5, 'text_top5': 12.0}
+08:34:39 [intra s8] stopped at epoch 158, best val loss 5.503
+08:34:39 intra s8 {'image_top1': 17.5, 'image_top5': 39.0, 'text_top1': 3.5, 'text_top5': 15.000000953674316}
+08:35:37 [intra s9] stopped at epoch 125, best val loss 5.863
+08:35:37 intra s9 {'image_top1': 6.5, 'image_top5': 22.0, 'text_top1': 4.0, 'text_top5': 8.0}
+08:37:00 [intra s10] stopped at epoch 180, best val loss 5.420
+08:37:00 intra s10 {'image_top1': 14.5, 'image_top5': 37.5, 'text_top1': 6.0, 'text_top5': 12.0}
+08:41:08 [loso s1] stopped at epoch 59, best val loss 8.070
+08:41:08 loso s1 {'image_top1': 7.500000476837158, 'image_top5': 16.0, 'text_top1': 0.5, 'text_top5': 5.0}
+08:45:15 [loso s2] stopped at epoch 59, best val loss 8.091
+08:45:15 loso s2 {'image_top1': 1.5, 'image_top5': 8.5, 'text_top1': 2.0, 'text_top5': 6.0}
+08:49:49 [loso s3] stopped at epoch 65, best val loss 8.061
+08:49:49 loso s3 {'image_top1': 4.0, 'image_top5': 13.500000953674316, 'text_top1': 2.5, 'text_top5': 5.0}
+08:53:23 [loso s4] stopped at epoch 51, best val loss 8.098
+08:53:23 loso s4 {'image_top1': 2.0, 'image_top5': 10.5, 'text_top1': 1.0, 'text_top5': 3.0}
+08:58:21 [loso s5] stopped at epoch 71, best val loss 8.077
+08:58:21 loso s5 {'image_top1': 4.5, 'image_top5': 14.0, 'text_top1': 1.0, 'text_top5': 6.0}
+09:02:30 [loso s6] stopped at epoch 59, best val loss 8.092
+09:02:30 loso s6 {'image_top1': 3.5, 'image_top5': 15.5, 'text_top1': 1.5, 'text_top5': 5.0}
+09:06:30 [loso s7] stopped at epoch 57, best val loss 8.100
+09:06:30 loso s7 {'image_top1': 3.5, 'image_top5': 18.5, 'text_top1': 1.5, 'text_top5': 5.0}
+09:10:17 [loso s8] stopped at epoch 54, best val loss 8.104
+09:10:17 loso s8 {'image_top1': 3.5, 'image_top5': 16.0, 'text_top1': 2.5, 'text_top5': 6.5}
+09:14:00 [loso s9] stopped at epoch 53, best val loss 8.090
+09:14:00 loso s9 {'image_top1': 1.5, 'image_top5': 16.0, 'text_top1': 0.5, 'text_top5': 5.0}
+09:17:43 [loso s10] stopped at epoch 53, best val loss 8.123
+09:17:43 loso s10 {'image_top1': 4.0, 'image_top5': 12.0, 'text_top1': 2.5, 'text_top5': 7.0}
+09:17:43 intra MEAN {'image_top1': 9.600000047683716, 'image_top5': 29.0, 'text_top1': 3.3, 'text_top5': 10.900000095367432}
+09:17:43 loso MEAN {'image_top1': 3.550000047683716, 'image_top5': 14.050000095367432, 'text_top1': 1.55, 'text_top5': 5.35}
+09:21:50 [all] stopped at epoch 53, best val loss 8.193
+09:21:50 saved eeg_clip_all_subjects.pt

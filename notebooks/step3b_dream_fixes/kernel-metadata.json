@@ -1,0 +1,22 @@
+{
+  "id": "ibrahimgulbutt/dreamdecoding-step3b-dream-fixes",
+  "title": "dreamdecoding-step3b-dream-fixes",
+  "code_file": "step3b_dream_fixes.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [
+    "ibrahimgulbutt/dreamdecoding-step2-things-eeg-clip",
+    "ibrahimgulbutt/dreamdecoding-step2c-strong-decoder"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

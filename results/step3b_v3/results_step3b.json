@@ -1,0 +1,2879 @@
+{
+  "config": {
+    "window_s": 30,
+    "ref": "average",
+    "min_words": 8,
+    "n_perm": 10000,
+    "methods": [
+      "mean",
+      "center",
+      "colz",
+      "win_colz"
+    ],
+    "decoders": [
+      "strong",
+      "nice"
+    ]
+  },
+  "runs": {
+    "strong|adabn=off|mean": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "global_percentile": 0.49082530372852945,
+        "global_p": 0.9546045395460454,
+        "within_subject_percentile": 0.486803564400967,
+        "within_subject_p": 0.9176082391760824
+      },
+      "all_with_report": {
+        "n": 233,
+        "global_percentile": 0.4958376498446056,
+        "global_p": 0.8002199780021998,
+        "within_subject_percentile": 0.4925265840501892,
+        "within_subject_p": 0.9069093090690931
+      },
+      "REM": {
+        "n": 19,
+        "global_percentile": 0.47076023391812866,
+        "global_p": 0.9575212393803099,
+        "within_subject_percentile": 0.3,
+        "within_subject_p": 1.0
+      },
+      "N1": {
+        "n": 67,
+        "global_percentile": 0.48100407055630934,
+        "global_p": 0.9825087456271864,
+        "within_subject_percentile": 0.48166666666666663,
+        "within_subject_p": 0.92103948025987
+      },
+      "N2N3": {
+        "n": 69,
+        "global_percentile": 0.5044757033248082,
+        "global_p": 0.26436781609195403,
+        "within_subject_percentile": 0.5087431693989072,
+        "within_subject_p": 0.3708145927036482
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "global_percentile": 0.5056610056610058,
+        "global_p": 0.26936531734132935,
+        "within_subject_percentile": 0.48401826484018257,
+        "within_subject_p": 0.7871064467766117
+      },
+      "collapse": {
+        "distinct_top1_concepts": 9,
+        "most_common_top1_share": 0.5290322580645161,
+        "most_common": [
+          [
+            "light switch",
+            82
+          ],
+          [
+            "envelope",
+            41
+          ],
+          [
+            "dumbwaiter",
+            23
+          ],
+          [
+            "undershirt",
+            2
+          ],
+          [
+            "eraser",
+            2
+          ]
+        ]
+      },
+      "concept_test": {
+        "n_dreams_with_concepts": 83,
+        "mean_concept_percentile": 0.5119715382158571,
+        "perm_p": 0.5944055944055944,
+        "null_mean": 0.5135016442414058,
+        "top_mentioned": [
+          [
+            "girl",
+            7
+          ],
+          [
+            "car",
+            7
+          ],
+          [
+            "game",
+            6
+          ],
+          [
+            "man",
+            5
+          ],
+          [
+            "wood",
+            4
+          ],
+          [
+            "bed",
+            4
+          ],
+          [
+            "wall",
+            3
+          ],
+          [
+            "rope",
+            3
+          ],
+          [
+            "glass",
+            3
+          ],
+          [
+            "money",
+            3
+          ],
+          [
+            "tree",
+            3
+          ],
+          [
+            "ball",
+            3
+          ],
+          [
+            "soccer ball",
+            3
+          ],
+          [
+            "baseball",
+            3
+          ],
+          [
+            "window",
+            2
+          ],
+          [
+            "cart",
+            2
+          ],
+          [
+            "boat",
+            2
+          ],
+          [
+            "table",
+            2
+          ],
+          [
+            "clothes",
+            2
+          ],
+          [
+            "door",
+            2
+          ],
+          [
+            "dresser",
+            2
+          ],
+          [
+            "bush",
+            2
+          ],
+          [
+            "cat",
+            2
+          ],
+          [
+            "bell",
+            2
+          ],
+          [
+            "paper",
+            2
+          ]
+        ]
+      }
+    },
+    "strong|adabn=off|center": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "global_percentile": 0.46342689568496026,
+        "global_p": 0.9392060793920608,
+        "within_subject_percentile": 0.44866944022788174,
+        "within_subject_p": 0.9717028297170283
+      },
+      "all_with_report": {
+        "n": 233,
+        "global_percentile": 0.4871429628533373,
+        "global_p": 0.7529247075292471,
+        "within_subject_percentile": 0.48184063194792803,
+        "within_subject_p": 0.8249175082491751
+      },
+      "REM": {
+        "n": 19,
+        "global_percentile": 0.304093567251462,
+        "global_p": 0.9950024987506247,
+        "within_subject_percentile": 0.2,
+        "within_subject_p": 1.0
+      },
+      "N1": {
+        "n": 67,
+        "global_percentile": 0.45364088647670736,
+        "global_p": 0.8905547226386806,
+        "within_subject_percentile": 0.43111111111111106,
+        "within_subject_p": 0.9290354822588706
+      },
+      "N2N3": {
+        "n": 69,
+        "global_percentile": 0.5080988917306053,
+        "global_p": 0.3968015992003998,
+        "within_subject_percentile": 0.5258391881342702,
+        "within_subject_p": 0.3028485757121439
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "global_percentile": 0.5289710289710288,
+        "global_p": 0.20089955022488756,
+        "within_subject_percentile": 0.4969558599695586,
+        "within_subject_p": 0.5352323838080959
+      },
+      "collapse": {
+        "distinct_top1_concepts": 92,
+        "most_common_top1_share": 0.12258064516129032,
+        "most_common": [
+          [
+            "face",
+            19
+          ],
+          [
+            "stump",
+            9
+          ],
+          [
+            "woman",
+            6
+          ],
+          [
+            "outfit",
+            4
+          ],
+          [
+            "spacesuit",
+            3
+          ]
+        ]
+      },
+      "concept_test": {
+        "n_dreams_with_concepts": 83,
+        "mean_concept_percentile": 0.47893857584232696,
+        "perm_p": 0.7142857142857143,
+        "null_mean": 0.4943811991892831,
+        "top_mentioned": [
+          [
+            "girl",
+            7
+          ],
+          [
+            "car",
+            7
+          ],
+          [
+            "game",
+            6
+          ],
+          [
+            "man",
+            5
+          ],
+          [
+            "wood",
+            4
+          ],
+          [
+            "bed",
+            4
+          ],
+          [
+            "wall",
+            3
+          ],
+          [
+            "rope",
+            3
+          ],
+          [
+            "glass",
+            3
+          ],
+          [
+            "money",
+            3
+          ],
+          [
+            "tree",
+            3
+          ],
+          [
+            "ball",
+            3
+          ],
+          [
+            "soccer ball",
+            3
+          ],
+          [
+            "baseball",
+            3
+          ],
+          [
+            "window",
+            2
+          ],
+          [
+            "cart",
+            2
+          ],
+          [
+            "boat",
+            2
+          ],
+          [
+            "table",
+            2
+          ],
+          [
+            "clothes",
+            2
+          ],
+          [
+            "door",
+            2
+          ],
+          [
+            "dresser",
+            2
+          ],
+          [
+            "bush",
+            2
+          ],
+          [
+            "cat",
+            2
+          ],
+          [
+            "bell",
+            2
+          ],
+          [
+            "paper",
+            2
+          ]
+        ]
+      }
+    },
+    "strong|adabn=off|colz": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "global_percentile": 0.4685798072894847,
+        "global_p": 0.9138086191380862,
+        "within_subject_percentile": 0.46825537377485427,
+        "within_subject_p": 0.8814118588141185
+      },
+      "all_with_report": {
+        "n": 233,
+        "global_percentile": 0.48856741157318334,
+        "global_p": 0.7249275072492751,
+        "within_subject_percentile": 0.4918637633229908,
+        "within_subject_p": 0.6605339466053395
+      },
+      "REM": {
+        "n": 19,
+        "global_percentile": 0.3362573099415204,
+        "global_p": 0.9910044977511244,
+        "within_subject_percentile": 0.3,
+        "within_subject_p": 0.9425287356321839
+      },
+      "N1": {
+        "n": 67,
+        "global_percentile": 0.45364088647670736,
+        "global_p": 0.9075462268865567,
+        "within_subject_percentile": 0.43611111111111106,
+        "within_subject_p": 0.8930534732633684
+      },
+      "N2N3": {
+        "n": 69,
+        "global_percentile": 0.5070332480818415,
+        "global_p": 0.40879560219890054,
+        "within_subject_percentile": 0.532279469164715,
+        "within_subject_p": 0.24687656171914044
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "global_percentile": 0.5238095238095237,
+        "global_p": 0.24687656171914044,
+        "within_subject_percentile": 0.46834094368340945,
+        "within_subject_p": 0.7936031984007996
+      },
+      "collapse": {
+        "distinct_top1_concepts": 130,
+        "most_common_top1_share": 0.01935483870967742,
+        "most_common": [
+          [
+            "cufflink",
+            3
+          ],
+          [
+            "ironing board",
+            3
+          ],
+          [
+            "footbath",
+            3
+          ],
+          [
+            "slipper",
+            3
+          ],
+          [
+            "garter",
+            3
+          ]
+        ]
+      },
+      "concept_test": {
+        "n_dreams_with_concepts": 83,
+        "mean_concept_percentile": 0.47616540129722923,
+        "perm_p": 0.7932067932067932,
+        "null_mean": 0.4959191023652645,
+        "top_mentioned": [
+          [
+            "girl",
+            7
+          ],
+          [
+            "car",
+            7
+          ],
+          [
+            "game",
+            6
+          ],
+          [
+            "man",
+            5
+          ],
+          [
+            "wood",
+            4
+          ],
+          [
+            "bed",
+            4
+          ],
+          [
+            "wall",
+            3
+          ],
+          [
+            "rope",
+            3
+          ],
+          [
+            "glass",
+            3
+          ],
+          [
+            "money",
+            3
+          ],
+          [
+            "tree",
+            3
+          ],
+          [
+            "ball",
+            3
+          ],
+          [
+            "soccer ball",
+            3
+          ],
+          [
+            "baseball",
+            3
+          ],
+          [
+            "window",
+            2
+          ],
+          [
+            "cart",
+            2
+          ],
+          [
+            "boat",
+            2
+          ],
+          [
+            "table",
+            2
+          ],
+          [
+            "clothes",
+            2
+          ],
+          [
+            "door",
+            2
+          ],
+          [
+            "dresser",
+            2
+          ],
+          [
+            "bush",
+            2
+          ],
+          [
+            "cat",
+            2
+          ],
+          [
+            "bell",
+            2
+          ],
+          [
+            "paper",
+            2
+          ]
+        ]
+      }
+    },
+    "strong|adabn=off|win_colz": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "global_percentile": 0.45994972769166315,
+        "global_p": 0.9502049795020497,
+        "within_subject_percentile": 0.45064068327055345,
+        "within_subject_p": 0.9677032296770323
+      },
+      "all_with_report": {
+        "n": 233,
+        "global_percentile": 0.4825181293473435,
+        "global_p": 0.82001799820018,
+        "within_subject_percentile": 0.47896221565749464,
+        "within_subject_p": 0.8632136786321368
+      },
+      "REM": {
+        "n": 19,
+        "global_percentile": 0.3713450292397661,
+        "global_p": 0.9645177411294353,
+        "within_subject_percentile": 0.2,
+        "within_subject_p": 0.9685157421289355
+      },
+      "N1": {
+        "n": 67,
+        "global_percentile": 0.4432383536861149,
+        "global_p": 0.9440279860069966,
+        "within_subject_percentile": 0.43888888888888883,
+        "within_subject_p": 0.863568215892054
+      },
+      "N2N3": {
+        "n": 69,
+        "global_percentile": 0.48188405797101447,
+        "global_p": 0.7066466766616691,
+        "within_subject_percentile": 0.44496487119437944,
+        "within_subject_p": 0.896551724137931
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "global_percentile": 0.5261405261405261,
+        "global_p": 0.2143928035982009,
+        "within_subject_percentile": 0.4558599695585996,
+        "within_subject_p": 0.8765617191404298
+      },
+      "collapse": {
+        "distinct_top1_concepts": 117,
+        "most_common_top1_share": 0.025806451612903226,
+        "most_common": [
+          [
+            "eggbeater",
+            4
+          ],
+          [
+            "sofa bed",
+            4
+          ],
+          [
+            "pretzel",
+            3
+          ],
+          [
+            "orangutan",
+            3
+          ],
+          [
+            "wire cutters",
+            3
+          ]
+        ]
+      },
+      "concept_test": {
+        "n_dreams_with_concepts": 83,
+        "mean_concept_percentile": 0.4978449777973833,
+        "perm_p": 0.5404595404595405,
+        "null_mean": 0.500691167756229,
+        "top_mentioned": [
+          [
+            "girl",
+            7
+          ],
+          [
+            "car",
+            7
+          ],
+          [
+            "game",
+            6
+          ],
+          [
+            "man",
+            5
+          ],
+          [
+            "wood",
+            4
+          ],
+          [
+            "bed",
+            4
+          ],
+          [
+            "wall",
+            3
+          ],
+          [
+            "rope",
+            3
+          ],
+          [
+            "glass",
+            3
+          ],
+          [
+            "money",
+            3
+          ],
+          [
+            "tree",
+            3
+          ],
+          [
+            "ball",
+            3
+          ],
+          [
+            "soccer ball",
+            3
+          ],
+          [
+            "baseball",
+            3
+          ],
+          [
+            "window",
+            2
+          ],
+          [
+            "cart",
+            2
+          ],
+          [
+            "boat",
+            2
+          ],
+          [
+            "table",
+            2
+          ],
+          [
+            "clothes",
+            2
+          ],
+          [
+            "door",
+            2
+          ],
+          [
+            "dresser",
+            2
+          ],
+          [
+            "bush",
+            2
+          ],
+          [
+            "cat",
+            2
+          ],
+          [
+            "bell",
+            2
+          ],
+          [
+            "paper",
+            2
+          ]
+        ]
+      }
+    },
+    "strong|adabn=on|mean": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "global_percentile": 0.49279430247172185,
+        "global_p": 0.8493150684931506,
+        "within_subject_percentile": 0.48321878338112106,
+        "within_subject_p": 0.9681031896810319
+      },
+      "all_with_report": {
+        "n": 233,
+        "global_percentile": 0.4975210892407873,
+        "global_p": 0.6735326467353264,
+        "within_subject_percentile": 0.4912974007394608,
+        "within_subject_p": 0.8948105189481051
+      },
+      "REM": {
+        "n": 19,
+        "global_percentile": 0.4883040935672515,
+        "global_p": 0.6851574212893553,
+        "within_subject_percentile": 0.4,
+        "within_subject_p": 1.0
+      },
+      "N1": {
+        "n": 67,
+        "global_percentile": 0.49027589326096793,
+        "global_p": 0.8440779610194903,
+        "within_subject_percentile": 0.5041666666666667,
+        "within_subject_p": 0.4302848575712144
+      },
+      "N2N3": {
+        "n": 69,
+        "global_percentile": 0.5042625745950556,
+        "global_p": 0.3473263368315842,
+        "within_subject_percentile": 0.49492583918813426,
+        "within_subject_p": 0.6436781609195402
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "global_percentile": 0.5026640026640028,
+        "global_p": 0.3828085957021489,
+        "within_subject_percentile": 0.4665144596651446,
+        "within_subject_p": 0.9865067466266867
+      },
+      "collapse": {
+        "distinct_top1_concepts": 20,
+        "most_common_top1_share": 0.3548387096774194,
+        "most_common": [
+          [
+            "whipped cream",
+            55
+          ],
+          [
+            "chime",
+            45
+          ],
+          [
+            "coffeemaker",
+            12
+          ],
+          [
+            "dumbwaiter",
+            9
+          ],
+          [
+            "water heater",
+            6
+          ]
+        ]
+      },
+      "concept_test": {
+        "n_dreams_with_concepts": 83,
+        "mean_concept_percentile": 0.47752597989465595,
+        "perm_p": 0.6053946053946054,
+        "null_mean": 0.479814801654456,
+        "top_mentioned": [
+          [
+            "girl",
+            7
+          ],
+          [
+            "car",
+            7
+          ],
+          [
+            "game",
+            6
+          ],
+          [
+            "man",
+            5
+          ],
+          [
+            "wood",
+            4
+          ],
+          [
+            "bed",
+            4
+          ],
+          [
+            "wall",
+            3
+          ],
+          [
+            "rope",
+            3
+          ],
+          [
+            "glass",
+            3
+          ],
+          [
+            "money",
+            3
+          ],
+          [
+            "tree",
+            3
+          ],
+          [
+            "ball",
+            3
+          ],
+          [
+            "soccer ball",
+            3
+          ],
+          [
+            "baseball",
+            3
+          ],
+          [
+            "window",
+            2
+          ],
+          [
+            "cart",
+            2
+          ],
+          [
+            "boat",
+            2
+          ],
+          [
+            "table",
+            2
+          ],
+          [
+            "clothes",
+            2
+          ],
+          [
+            "door",
+            2
+          ],
+          [
+            "dresser",
+            2
+          ],
+          [
+            "bush",
+            2
+          ],
+          [
+            "cat",
+            2
+          ],
+          [
+            "bell",
+            2
+          ],
+          [
+            "paper",
+            2
+          ]
+        ]
+      }
+    },
+    "strong|adabn=on|center": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "global_percentile": 0.4789275240888144,
+        "global_p": 0.8208179182081792,
+        "within_subject_percentile": 0.47625723843256307,
+        "within_subject_p": 0.8134186581341866
+      },
+      "all_with_report": {
+        "n": 233,
+        "global_percentile": 0.496281633861181,
+        "global_p": 0.5763423657634237,
+        "within_subject_percentile": 0.498015873015873,
+        "within_subject_p": 0.5352464753524647
+      },
+      "REM": {
+        "n": 19,
+        "global_percentile": 0.3333333333333333,
+        "global_p": 0.9905047476261869,
+        "within_subject_percentile": 0.2,
+        "within_subject_p": 1.0
+      },
+      "N1": {
+        "n": 67,
+        "global_percentile": 0.48190863862505656,
+        "global_p": 0.6936531734132934,
+        "within_subject_percentile": 0.47472222222222216,
+        "within_subject_p": 0.6671664167916042
+      },
+      "N2N3": {
+        "n": 69,
+        "global_percentile": 0.5053282182438192,
+        "global_p": 0.4482758620689655,
+        "within_subject_percentile": 0.5088992974238875,
+        "within_subject_p": 0.4287856071964018
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "global_percentile": 0.5278055278055277,
+        "global_p": 0.191904047976012,
+        "within_subject_percentile": 0.5315068493150685,
+        "within_subject_p": 0.18490754622688654
+      },
+      "collapse": {
+        "distinct_top1_concepts": 95,
+        "most_common_top1_share": 0.07096774193548387,
+        "most_common": [
+          [
+            "face",
+            11
+          ],
+          [
+            "stump",
+            9
+          ],
+          [
+            "potpourri",
+            5
+          ],
+          [
+            "cornucopia",
+            4
+          ],
+          [
+            "shoulder",
+            4
+          ]
+        ]
+      },
+      "concept_test": {
+        "n_dreams_with_concepts": 83,
+        "mean_concept_percentile": 0.4846978553472094,
+        "perm_p": 0.5684315684315684,
+        "null_mean": 0.48960754417506025,
+        "top_mentioned": [
+          [
+            "girl",
+            7
+          ],
+          [
+            "car",
+            7
+          ],
+          [
+            "game",
+            6
+          ],
+          [
+            "man",
+            5
+          ],
+          [
+            "wood",
+            4
+          ],
+          [
+            "bed",
+            4
+          ],
+          [
+            "wall",
+            3
+          ],
+          [
+            "rope",
+            3
+          ],
+          [
+            "glass",
+            3
+          ],
+          [
+            "money",
+            3
+          ],
+          [
+            "tree",
+            3
+          ],
+          [
+            "ball",
+            3
+          ],
+          [
+            "soccer ball",
+            3
+          ],
+          [
+            "baseball",
+            3
+          ],
+          [
+            "window",
+            2
+          ],
+          [
+            "cart",
+            2
+          ],
+          [
+            "boat",
+            2
+          ],
+          [
+            "table",
+            2
+          ],
+          [
+            "clothes",
+            2
+          ],
+          [
+            "door",
+            2
+          ],
+          [
+            "dresser",
+            2
+          ],
+          [
+            "bush",
+            2
+          ],
+          [
+            "cat",
+            2
+          ],
+          [
+            "bell",
+            2
+          ],
+          [
+            "paper",
+            2
+          ]
+        ]
+      }
+    },
+    "strong|adabn=on|colz": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "global_percentile": 0.4816506074570591,
+        "global_p": 0.785921407859214,
+        "within_subject_percentile": 0.4724852888813928,
+        "within_subject_p": 0.8473152684731526
+      },
+      "all_with_report": {
+        "n": 233,
+        "global_percentile": 0.49735459523457154,
+        "global_p": 0.5476452354764524,
+        "within_subject_percentile": 0.501701565006286,
+        "within_subject_p": 0.4697530246975302
+      },
+      "REM": {
+        "n": 19,
+        "global_percentile": 0.42105263157894735,
+        "global_p": 0.879560219890055,
+        "within_subject_percentile": 0.3,
+        "within_subject_p": 0.9400299850074962
+      },
+      "N1": {
+        "n": 67,
+        "global_percentile": 0.4737675260063321,
+        "global_p": 0.7656171914042978,
+        "within_subject_percentile": 0.48611111111111105,
+        "within_subject_p": 0.6151924037981009
+      },
+      "N2N3": {
+        "n": 69,
+        "global_percentile": 0.5021312872975279,
+        "global_p": 0.45827086456771615,
+        "within_subject_percentile": 0.5290788446526151,
+        "within_subject_p": 0.26686656671664166
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "global_percentile": 0.5089910089910088,
+        "global_p": 0.40929535232383807,
+        "within_subject_percentile": 0.5030441400304414,
+        "within_subject_p": 0.463768115942029
+      },
+      "collapse": {
+        "distinct_top1_concepts": 129,
+        "most_common_top1_share": 0.03870967741935484,
+        "most_common": [
+          [
+            "footbath",
+            6
+          ],
+          [
+            "polygraph",
+            5
+          ],
+          [
+            "corsage",
+            3
+          ],
+          [
+            "bunkbed",
+            2
+          ],
+          [
+            "springboard",
+            2
+          ]
+        ]
+      },
+      "concept_test": {
+        "n_dreams_with_concepts": 83,
+        "mean_concept_percentile": 0.49378880525149355,
+        "perm_p": 0.48951048951048953,
+        "null_mean": 0.49293718111700807,
+        "top_mentioned": [
+          [
+            "girl",
+            7
+          ],
+          [
+            "car",
+            7
+          ],
+          [
+            "game",
+            6
+          ],
+          [
+            "man",
+            5
+          ],
+          [
+            "wood",
+            4
+          ],
+          [
+            "bed",
+            4
+          ],
+          [
+            "wall",
+            3
+          ],
+          [
+            "rope",
+            3
+          ],
+          [
+            "glass",
+            3
+          ],
+          [
+            "money",
+            3
+          ],
+          [
+            "tree",
+            3
+          ],
+          [
+            "ball",
+            3
+          ],
+          [
+            "soccer ball",
+            3
+          ],
+          [
+            "baseball",
+            3
+          ],
+          [
+            "window",
+            2
+          ],
+          [
+            "cart",
+            2
+          ],
+          [
+            "boat",
+            2
+          ],
+          [
+            "table",
+            2
+          ],
+          [
+            "clothes",
+            2
+          ],
+          [
+            "door",
+            2
+          ],
+          [
+            "dresser",
+            2
+          ],
+          [
+            "bush",
+            2
+          ],
+          [
+            "cat",
+            2
+          ],
+          [
+            "bell",
+            2
+          ],
+          [
+            "paper",
+            2
+          ]
+        ]
+      }
+    },
+    "strong|adabn=on|win_colz": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "global_percentile": 0.47184750733137826,
+        "global_p": 0.8839116088391161,
+        "within_subject_percentile": 0.4566752871947677,
+        "within_subject_p": 0.9448055194480552
+      },
+      "all_with_report": {
+        "n": 233,
+        "global_percentile": 0.49106482166642007,
+        "global_p": 0.6797320267973203,
+        "within_subject_percentile": 0.49594179068428,
+        "within_subject_p": 0.5818418158184182
+      },
+      "REM": {
+        "n": 19,
+        "global_percentile": 0.38011695906432746,
+        "global_p": 0.9485257371314343,
+        "within_subject_percentile": 0.2,
+        "within_subject_p": 0.9655172413793104
+      },
+      "N1": {
+        "n": 67,
+        "global_percentile": 0.44188150158299405,
+        "global_p": 0.9475262368815592,
+        "within_subject_percentile": 0.43805555555555553,
+        "within_subject_p": 0.8940529735132434
+      },
+      "N2N3": {
+        "n": 69,
+        "global_percentile": 0.48721227621483365,
+        "global_p": 0.6391804097951025,
+        "within_subject_percentile": 0.4578064012490242,
+        "within_subject_p": 0.8215892053973014
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "global_percentile": 0.526806526806527,
+        "global_p": 0.21039480259870064,
+        "within_subject_percentile": 0.5149162861491627,
+        "within_subject_p": 0.33833083458270863
+      },
+      "collapse": {
+        "distinct_top1_concepts": 118,
+        "most_common_top1_share": 0.025806451612903226,
+        "most_common": [
+          [
+            "polygraph",
+            4
+          ],
+          [
+            "hot tub",
+            4
+          ],
+          [
+            "hand",
+            4
+          ],
+          [
+            "eggbeater",
+            3
+          ],
+          [
+            "orangutan",
+            3
+          ]
+        ]
+      },
+      "concept_test": {
+        "n_dreams_with_concepts": 83,
+        "mean_concept_percentile": 0.5036524958969189,
+        "perm_p": 0.43456543456543456,
+        "null_mean": 0.49968868217242784,
+        "top_mentioned": [
+          [
+            "girl",
+            7
+          ],
+          [
+            "car",
+            7
+          ],
+          [
+            "game",
+            6
+          ],
+          [
+            "man",
+            5
+          ],
+          [
+            "wood",
+            4
+          ],
+          [
+            "bed",
+            4
+          ],
+          [
+            "wall",
+            3
+          ],
+          [
+            "rope",
+            3
+          ],
+          [
+            "glass",
+            3
+          ],
+          [
+            "money",
+            3
+          ],
+          [
+            "tree",
+            3
+          ],
+          [
+            "ball",
+            3
+          ],
+          [
+            "soccer ball",
+            3
+          ],
+          [
+            "baseball",
+            3
+          ],
+          [
+            "window",
+            2
+          ],
+          [
+            "cart",
+            2
+          ],
+          [
+            "boat",
+            2
+          ],
+          [
+            "table",
+            2
+          ],
+          [
+            "clothes",
+            2
+          ],
+          [
+            "door",
+            2
+          ],
+          [
+            "dresser",
+            2
+          ],
+          [
+            "bush",
+            2
+          ],
+          [
+            "cat",
+            2
+          ],
+          [
+            "bell",
+            2
+          ],
+          [
+            "paper",
+            2
+          ]
+        ]
+      }
+    },
+    "nice|adabn=off|mean": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "global_percentile": 0.4961876832844574,
+        "global_p": 0.9183081691830817,
+        "within_subject_percentile": 0.5008915687487115,
+        "within_subject_p": 0.44115588441155884
+      },
+      "all_with_report": {
+        "n": 233,
+        "global_percentile": 0.4966331212076365,
+        "global_p": 0.9025097490250975,
+        "within_subject_percentile": 0.5013090748069289,
+        "within_subject_p": 0.39266073392660733
+      },
+      "REM": {
+        "n": 19,
+        "global_percentile": 0.4941520467836257,
+        "global_p": 0.7861069465267366,
+        "within_subject_percentile": 0.5,
+        "within_subject_p": 1.0
+      },
+      "N1": {
+        "n": 67,
+        "global_percentile": 0.4943464495703302,
+        "global_p": 0.8775612193903048,
+        "within_subject_percentile": 0.49666666666666665,
+        "within_subject_p": 0.6686656671664168
+      },
+      "N2N3": {
+        "n": 69,
+        "global_percentile": 0.4961636828644501,
+        "global_p": 0.8205897051474262,
+        "within_subject_percentile": 0.5013661202185792,
+        "within_subject_p": 0.43228385807096453
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "global_percentile": 0.4981684981684981,
+        "global_p": 0.631184407796102,
+        "within_subject_percentile": 0.489041095890411,
+        "within_subject_p": 0.8115942028985508
+      },
+      "collapse": {
+        "distinct_top1_concepts": 3,
+        "most_common_top1_share": 0.5032258064516129,
+        "most_common": [
+          [
+            "knitting needle",
+            78
+          ],
+          [
+            "toucan",
+            46
+          ],
+          [
+            "whipped cream",
+            31
+          ]
+        ]
+      },
+      "concept_test": {
+        "n_dreams_with_concepts": 83,
+        "mean_concept_percentile": 0.5340856434618422,
+        "perm_p": 0.986013986013986,
+        "null_mean": 0.5422594177074147,
+        "top_mentioned": [
+          [
+            "girl",
+            7
+          ],
+          [
+            "car",
+            7
+          ],
+          [
+            "game",
+            6
+          ],
+          [
+            "man",
+            5
+          ],
+          [
+            "wood",
+            4
+          ],
+          [
+            "bed",
+            4
+          ],
+          [
+            "wall",
+            3
+          ],
+          [
+            "rope",
+            3
+          ],
+          [
+            "glass",
+            3
+          ],
+          [
+            "money",
+            3
+          ],
+          [
+            "tree",
+            3
+          ],
+          [
+            "ball",
+            3
+          ],
+          [
+            "soccer ball",
+            3
+          ],
+          [
+            "baseball",
+            3
+          ],
+          [
+            "window",
+            2
+          ],
+          [
+            "cart",
+            2
+          ],
+          [
+            "boat",
+            2
+          ],
+          [
+            "table",
+            2
+          ],
+          [
+            "clothes",
+            2
+          ],
+          [
+            "door",
+            2
+          ],
+          [
+            "dresser",
+            2
+          ],
+          [
+            "bush",
+            2
+          ],
+          [
+            "cat",
+            2
+          ],
+          [
+            "bell",
+            2
+          ],
+          [
+            "paper",
+            2
+          ]
+        ]
+      }
+    },
+    "nice|adabn=off|center": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "global_percentile": 0.45902806870548807,
+        "global_p": 0.9637036296370363,
+        "within_subject_percentile": 0.4674914731732913,
+        "within_subject_p": 0.8888111188881112
+      },
+      "all_with_report": {
+        "n": 233,
+        "global_percentile": 0.470993044250407,
+        "global_p": 0.9386061393860614,
+        "within_subject_percentile": 0.46750397909196195,
+        "within_subject_p": 0.9503049695030497
+      },
+      "REM": {
+        "n": 19,
+        "global_percentile": 0.4853801169590643,
+        "global_p": 0.5907046476761619,
+        "within_subject_percentile": 0.6,
+        "within_subject_p": 0.49725137431284355
+      },
+      "N1": {
+        "n": 67,
+        "global_percentile": 0.44369063772048845,
+        "global_p": 0.9420289855072463,
+        "within_subject_percentile": 0.51,
+        "within_subject_p": 0.42028985507246375
+      },
+      "N2N3": {
+        "n": 69,
+        "global_percentile": 0.4808184143222507,
+        "global_p": 0.7176411794102948,
+        "within_subject_percentile": 0.5139734582357532,
+        "within_subject_p": 0.3988005997001499
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "global_percentile": 0.4945054945054946,
+        "global_p": 0.5577211394302849,
+        "within_subject_percentile": 0.4780821917808219,
+        "within_subject_p": 0.7571214392803598
+      },
+      "collapse": {
+        "distinct_top1_concepts": 100,
+        "most_common_top1_share": 0.13548387096774195,
+        "most_common": [
+          [
+            "pencil",
+            21
+          ],
+          [
+            "abacus",
+            6
+          ],
+          [
+            "chicken wire",
+            5
+          ],
+          [
+            "playpen",
+            4
+          ],
+          [
+            "chaps",
+            2
+          ]
+        ]
+      },
+      "concept_test": {
+        "n_dreams_with_concepts": 83,
+        "mean_concept_percentile": 0.4462270258345006,
+        "perm_p": 0.9690309690309691,
+        "null_mean": 0.4974278994433872,
+        "top_mentioned": [
+          [
+            "girl",
+            7
+          ],
+          [
+            "car",
+            7
+          ],
+          [
+            "game",
+            6
+          ],
+          [
+            "man",
+            5
+          ],
+          [
+            "wood",
+            4
+          ],
+          [
+            "bed",
+            4
+          ],
+          [
+            "wall",
+            3
+          ],
+          [
+            "rope",
+            3
+          ],
+          [
+            "glass",
+            3
+          ],
+          [
+            "money",
+            3
+          ],
+          [
+            "tree",
+            3
+          ],
+          [
+            "ball",
+            3
+          ],
+          [
+            "soccer ball",
+            3
+          ],
+          [
+            "baseball",
+            3
+          ],
+          [
+            "window",
+            2
+          ],
+          [
+            "cart",
+            2
+          ],
+          [
+            "boat",
+            2
+          ],
+          [
+            "table",
+            2
+          ],
+          [
+            "clothes",
+            2
+          ],
+          [
+            "door",
+            2
+          ],
+          [
+            "dresser",
+            2
+          ],
+          [
+            "bush",
+            2
+          ],
+          [
+            "cat",
+            2
+          ],
+          [
+            "bell",
+            2
+          ],
+          [
+            "paper",
+            2
+          ]
+        ]
+      }
+    },
+    "nice|adabn=off|colz": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "global_percentile": 0.45898617511520734,
+        "global_p": 0.960903909609039,
+        "within_subject_percentile": 0.4602532748636644,
+        "within_subject_p": 0.9324067593240676
+      },
+      "all_with_report": {
+        "n": 233,
+        "global_percentile": 0.4728799763208525,
+        "global_p": 0.9224077592240776,
+        "within_subject_percentile": 0.465096241383795,
+        "within_subject_p": 0.962003799620038
+      },
+      "REM": {
+        "n": 19,
+        "global_percentile": 0.4883040935672514,
+        "global_p": 0.5647176411794103,
+        "within_subject_percentile": 0.6,
+        "within_subject_p": 0.504247876061969
+      },
+      "N1": {
+        "n": 67,
+        "global_percentile": 0.42876526458616016,
+        "global_p": 0.9770114942528736,
+        "within_subject_percentile": 0.4925,
+        "within_subject_p": 0.5937031484257871
+      },
+      "N2N3": {
+        "n": 69,
+        "global_percentile": 0.4793265132139812,
+        "global_p": 0.7331334332833583,
+        "within_subject_percentile": 0.5241608118657298,
+        "within_subject_p": 0.3248375812093953
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "global_percentile": 0.5008325008325009,
+        "global_p": 0.5007496251874063,
+        "within_subject_percentile": 0.4818873668188737,
+        "within_subject_p": 0.6856571714142928
+      },
+      "collapse": {
+        "distinct_top1_concepts": 131,
+        "most_common_top1_share": 0.01935483870967742,
+        "most_common": [
+          [
+            "brass knuckles",
+            3
+          ],
+          [
+            "seesaw",
+            3
+          ],
+          [
+            "rollerskate",
+            3
+          ],
+          [
+            "retainer",
+            2
+          ],
+          [
+            "first-aid kit",
+            2
+          ]
+        ]
+      },
+      "concept_test": {
+        "n_dreams_with_concepts": 83,
+        "mean_concept_percentile": 0.4545942968965875,
+        "perm_p": 0.9410589410589411,
+        "null_mean": 0.49437283794452697,
+        "top_mentioned": [
+          [
+            "girl",
+            7
+          ],
+          [
+            "car",
+            7
+          ],
+          [
+            "game",
+            6
+          ],
+          [
+            "man",
+            5
+          ],
+          [
+            "wood",
+            4
+          ],
+          [
+            "bed",
+            4
+          ],
+          [
+            "wall",
+            3
+          ],
+          [
+            "rope",
+            3
+          ],
+          [
+            "glass",
+            3
+          ],
+          [
+            "money",
+            3
+          ],
+          [
+            "tree",
+            3
+          ],
+          [
+            "ball",
+            3
+          ],
+          [
+            "soccer ball",
+            3
+          ],
+          [
+            "baseball",
+            3
+          ],
+          [
+            "window",
+            2
+          ],
+          [
+            "cart",
+            2
+          ],
+          [
+            "boat",
+            2
+          ],
+          [
+            "table",
+            2
+          ],
+          [
+            "clothes",
+            2
+          ],
+          [
+            "door",
+            2
+          ],
+          [
+            "dresser",
+            2
+          ],
+          [
+            "bush",
+            2
+          ],
+          [
+            "cat",
+            2
+          ],
+          [
+            "bell",
+            2
+          ],
+          [
+            "paper",
+            2
+          ]
+        ]
+      }
+    },
+    "nice|adabn=off|win_colz": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "global_percentile": 0.45345622119815665,
+        "global_p": 0.9771022897710229,
+        "within_subject_percentile": 0.4623200933265868,
+        "within_subject_p": 0.9262073792620737
+      },
+      "all_with_report": {
+        "n": 233,
+        "global_percentile": 0.4692911055202013,
+        "global_p": 0.9461053894610539,
+        "within_subject_percentile": 0.4617490044528671,
+        "within_subject_p": 0.9765023497650235
+      },
+      "REM": {
+        "n": 19,
+        "global_percentile": 0.47368421052631576,
+        "global_p": 0.6546726636681659,
+        "within_subject_percentile": 0.5,
+        "within_subject_p": 0.7416291854072964
+      },
+      "N1": {
+        "n": 67,
+        "global_percentile": 0.4050203527815468,
+        "global_p": 0.9960019990004998,
+        "within_subject_percentile": 0.44666666666666666,
+        "within_subject_p": 0.8740629685157422
+      },
+      "N2N3": {
+        "n": 69,
+        "global_percentile": 0.4867860187553283,
+        "global_p": 0.6456771614192903,
+        "within_subject_percentile": 0.518071818891491,
+        "within_subject_p": 0.351824087956022
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "global_percentile": 0.5013320013320013,
+        "global_p": 0.5097451274362819,
+        "within_subject_percentile": 0.5041095890410958,
+        "within_subject_p": 0.4492753623188406
+      },
+      "collapse": {
+        "distinct_top1_concepts": 111,
+        "most_common_top1_share": 0.03870967741935484,
+        "most_common": [
+          [
+            "workbench",
+            6
+          ],
+          [
+            "coverall",
+            5
+          ],
+          [
+            "finger",
+            4
+          ],
+          [
+            "vest",
+            3
+          ],
+          [
+            "anchor",
+            3
+          ]
+        ]
+      },
+      "concept_test": {
+        "n_dreams_with_concepts": 83,
+        "mean_concept_percentile": 0.4611248436390342,
+        "perm_p": 0.9020979020979021,
+        "null_mean": 0.49524626908190644,
+        "top_mentioned": [
+          [
+            "girl",
+            7
+          ],
+          [
+            "car",
+            7
+          ],
+          [
+            "game",
+            6
+          ],
+          [
+            "man",
+            5
+          ],
+          [
+            "wood",
+            4
+          ],
+          [
+            "bed",
+            4
+          ],
+          [
+            "wall",
+            3
+          ],
+          [
+            "rope",
+            3
+          ],
+          [
+            "glass",
+            3
+          ],
+          [
+            "money",
+            3
+          ],
+          [
+            "tree",
+            3
+          ],
+          [
+            "ball",
+            3
+          ],
+          [
+            "soccer ball",
+            3
+          ],
+          [
+            "baseball",
+            3
+          ],
+          [
+            "window",
+            2
+          ],
+          [
+            "cart",
+            2
+          ],
+          [
+            "boat",
+            2
+          ],
+          [
+            "table",
+            2
+          ],
+          [
+            "clothes",
+            2
+          ],
+          [
+            "door",
+            2
+          ],
+          [
+            "dresser",
+            2
+          ],
+          [
+            "bush",
+            2
+          ],
+          [
+            "cat",
+            2
+          ],
+          [
+            "bell",
+            2
+          ],
+          [
+            "paper",
+            2
+          ]
+        ]
+      }
+    },
+    "nice|adabn=on|mean": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "global_percentile": 0.4865940511101801,
+        "global_p": 0.9758024197580242,
+        "within_subject_percentile": 0.4875852682670864,
+        "within_subject_p": 0.8796120387961204
+      },
+      "all_with_report": {
+        "n": 233,
+        "global_percentile": 0.4894738789403582,
+        "global_p": 0.9738026197380262,
+        "within_subject_percentile": 0.48995627643696316,
+        "within_subject_p": 0.9299070092990701
+      },
+      "REM": {
+        "n": 19,
+        "global_percentile": 0.4912280701754385,
+        "global_p": 0.6776611694152923,
+        "within_subject_percentile": 0.7,
+        "within_subject_p": 0.23438280859570215
+      },
+      "N1": {
+        "n": 67,
+        "global_percentile": 0.49118046132971505,
+        "global_p": 0.8460769615192404,
+        "within_subject_percentile": 0.4866666666666666,
+        "within_subject_p": 0.8900549725137431
+      },
+      "N2N3": {
+        "n": 69,
+        "global_percentile": 0.48635976129582265,
+        "global_p": 0.8695652173913043,
+        "within_subject_percentile": 0.5137002341920374,
+        "within_subject_p": 0.29185407296351823
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "global_percentile": 0.4988344988344988,
+        "global_p": 0.5627186406796602,
+        "within_subject_percentile": 0.48782343987823445,
+        "within_subject_p": 0.7996001999000499
+      },
+      "collapse": {
+        "distinct_top1_concepts": 11,
+        "most_common_top1_share": 0.2838709677419355,
+        "most_common": [
+          [
+            "metronome",
+            44
+          ],
+          [
+            "jetski",
+            42
+          ],
+          [
+            "cello",
+            20
+          ],
+          [
+            "diving board",
+            13
+          ],
+          [
+            "straightjacket",
+            11
+          ]
+        ]
+      },
+      "concept_test": {
+        "n_dreams_with_concepts": 83,
+        "mean_concept_percentile": 0.44481483661322296,
+        "perm_p": 0.9110889110889111,
+        "null_mean": 0.45401627747313644,
+        "top_mentioned": [
+          [
+            "girl",
+            7
+          ],
+          [
+            "car",
+            7
+          ],
+          [
+            "game",
+            6
+          ],
+          [
+            "man",
+            5
+          ],
+          [
+            "wood",
+            4
+          ],
+          [
+            "bed",
+            4
+          ],
+          [
+            "wall",
+            3
+          ],
+          [
+            "rope",
+            3
+          ],
+          [
+            "glass",
+            3
+          ],
+          [
+            "money",
+            3
+          ],
+          [
+            "tree",
+            3
+          ],
+          [
+            "ball",
+            3
+          ],
+          [
+            "soccer ball",
+            3
+          ],
+          [
+            "baseball",
+            3
+          ],
+          [
+            "window",
+            2
+          ],
+          [
+            "cart",
+            2
+          ],
+          [
+            "boat",
+            2
+          ],
+          [
+            "table",
+            2
+          ],
+          [
+            "clothes",
+            2
+          ],
+          [
+            "door",
+            2
+          ],
+          [
+            "dresser",
+            2
+          ],
+          [
+            "bush",
+            2
+          ],
+          [
+            "cat",
+            2
+          ],
+          [
+            "bell",
+            2
+          ],
+          [
+            "paper",
+            2
+          ]
+        ]
+      }
+    },
+    "nice|adabn=on|center": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "global_percentile": 0.4601591956430666,
+        "global_p": 0.955004499550045,
+        "within_subject_percentile": 0.46095626956016567,
+        "within_subject_p": 0.9397060293970603
+      },
+      "all_with_report": {
+        "n": 233,
+        "global_percentile": 0.4687916235015539,
+        "global_p": 0.946905309469053,
+        "within_subject_percentile": 0.4762734642562968,
+        "within_subject_p": 0.8798120187981202
+      },
+      "REM": {
+        "n": 19,
+        "global_percentile": 0.47368421052631576,
+        "global_p": 0.6306846576711644,
+        "within_subject_percentile": 0.7,
+        "within_subject_p": 0.23438280859570215
+      },
+      "N1": {
+        "n": 67,
+        "global_percentile": 0.4534147444595205,
+        "global_p": 0.9010494752623688,
+        "within_subject_percentile": 0.5244444444444444,
+        "within_subject_p": 0.30934532733633185
+      },
+      "N2N3": {
+        "n": 69,
+        "global_percentile": 0.4880647911338449,
+        "global_p": 0.6366816591704147,
+        "within_subject_percentile": 0.5142857142857142,
+        "within_subject_p": 0.3843078460769615
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "global_percentile": 0.4921744921744923,
+        "global_p": 0.5802098950524738,
+        "within_subject_percentile": 0.49710806697108073,
+        "within_subject_p": 0.5472263868065967
+      },
+      "collapse": {
+        "distinct_top1_concepts": 90,
+        "most_common_top1_share": 0.15483870967741936,
+        "most_common": [
+          [
+            "pencil",
+            24
+          ],
+          [
+            "workbench",
+            7
+          ],
+          [
+            "icemaker",
+            6
+          ],
+          [
+            "coverall",
+            4
+          ],
+          [
+            "playpen",
+            4
+          ]
+        ]
+      },
+      "concept_test": {
+        "n_dreams_with_concepts": 83,
+        "mean_concept_percentile": 0.4464580056124864,
+        "perm_p": 0.968031968031968,
+        "null_mean": 0.49542686824983717,
+        "top_mentioned": [
+          [
+            "girl",
+            7
+          ],
+          [
+            "car",
+            7
+          ],
+          [
+            "game",
+            6
+          ],
+          [
+            "man",
+            5
+          ],
+          [
+            "wood",
+            4
+          ],
+          [
+            "bed",
+            4
+          ],
+          [
+            "wall",
+            3
+          ],
+          [
+            "rope",
+            3
+          ],
+          [
+            "glass",
+            3
+          ],
+          [
+            "money",
+            3
+          ],
+          [
+            "tree",
+            3
+          ],
+          [
+            "ball",
+            3
+          ],
+          [
+            "soccer ball",
+            3
+          ],
+          [
+            "baseball",
+            3
+          ],
+          [
+            "window",
+            2
+          ],
+          [
+            "cart",
+            2
+          ],
+          [
+            "boat",
+            2
+          ],
+          [
+            "table",
+            2
+          ],
+          [
+            "clothes",
+            2
+          ],
+          [
+            "door",
+            2
+          ],
+          [
+            "dresser",
+            2
+          ],
+          [
+            "bush",
+            2
+          ],
+          [
+            "cat",
+            2
+          ],
+          [
+            "bell",
+            2
+          ],
+          [
+            "paper",
+            2
+          ]
+        ]
+      }
+    },
+    "nice|adabn=on|colz": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "global_percentile": 0.46246334310850445,
+        "global_p": 0.946905309469053,
+        "within_subject_percentile": 0.46187852551488917,
+        "within_subject_p": 0.9248075192480751
+      },
+      "all_with_report": {
+        "n": 233,
+        "global_percentile": 0.4767278377978393,
+        "global_p": 0.8898110188981102,
+        "within_subject_percentile": 0.4785756089404158,
+        "within_subject_p": 0.853014698530147
+      },
+      "REM": {
+        "n": 19,
+        "global_percentile": 0.48538011695906436,
+        "global_p": 0.585207396301849,
+        "within_subject_percentile": 0.6,
+        "within_subject_p": 0.5067466266866567
+      },
+      "N1": {
+        "n": 67,
+        "global_percentile": 0.43464495703301675,
+        "global_p": 0.9690154922538731,
+        "within_subject_percentile": 0.5102777777777779,
+        "within_subject_p": 0.4112943528235882
+      },
+      "N2N3": {
+        "n": 69,
+        "global_percentile": 0.48721227621483365,
+        "global_p": 0.6461769115442278,
+        "within_subject_percentile": 0.4699843871975019,
+        "within_subject_p": 0.7881059470264867
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "global_percentile": 0.49900099900099903,
+        "global_p": 0.5062468765617192,
+        "within_subject_percentile": 0.5269406392694064,
+        "within_subject_p": 0.2538730634682659
+      },
+      "collapse": {
+        "distinct_top1_concepts": 123,
+        "most_common_top1_share": 0.025806451612903226,
+        "most_common": [
+          [
+            "workbench",
+            4
+          ],
+          [
+            "roulette wheel",
+            3
+          ],
+          [
+            "metal detector",
+            3
+          ],
+          [
+            "stilt",
+            3
+          ],
+          [
+            "corsage",
+            2
+          ]
+        ]
+      },
+      "concept_test": {
+        "n_dreams_with_concepts": 83,
+        "mean_concept_percentile": 0.4572224108550742,
+        "perm_p": 0.9170829170829171,
+        "null_mean": 0.4925047822213786,
+        "top_mentioned": [
+          [
+            "girl",
+            7
+          ],
+          [
+            "car",
+            7
+          ],
+          [
+            "game",
+            6
+          ],
+          [
+            "man",
+            5
+          ],
+          [
+            "wood",
+            4
+          ],
+          [
+            "bed",
+            4
+          ],
+          [
+            "wall",
+            3
+          ],
+          [
+            "rope",
+            3
+          ],
+          [
+            "glass",
+            3
+          ],
+          [
+            "money",
+            3
+          ],
+          [
+            "tree",
+            3
+          ],
+          [
+            "ball",
+            3
+          ],
+          [
+            "soccer ball",
+            3
+          ],
+          [
+            "baseball",
+            3
+          ],
+          [
+            "window",
+            2
+          ],
+          [
+            "cart",
+            2
+          ],
+          [
+            "boat",
+            2
+          ],
+          [
+            "table",
+            2
+          ],
+          [
+            "clothes",
+            2
+          ],
+          [
+            "door",
+            2
+          ],
+          [
+            "dresser",
+            2
+          ],
+          [
+            "bush",
+            2
+          ],
+          [
+            "cat",
+            2
+          ],
+          [
+            "bell",
+            2
+          ],
+          [
+            "paper",
+            2
+          ]
+        ]
+      }
+    },
+    "nice|adabn=on|win_colz": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "global_percentile": 0.4532886468370339,
+        "global_p": 0.978002199780022,
+        "within_subject_percentile": 0.4506020314461874,
+        "within_subject_p": 0.9776022397760225
+      },
+      "all_with_report": {
+        "n": 233,
+        "global_percentile": 0.4669601894331804,
+        "global_p": 0.9621037896210379,
+        "within_subject_percentile": 0.4582175216295387,
+        "within_subject_p": 0.9849015098490151
+      },
+      "REM": {
+        "n": 19,
+        "global_percentile": 0.47953216374269003,
+        "global_p": 0.6356821589205397,
+        "within_subject_percentile": 0.7,
+        "within_subject_p": 0.24287856071964017
+      },
+      "N1": {
+        "n": 67,
+        "global_percentile": 0.4161013116236996,
+        "global_p": 0.9900049975012494,
+        "within_subject_percentile": 0.5119444444444444,
+        "within_subject_p": 0.40679660169915044
+      },
+      "N2N3": {
+        "n": 69,
+        "global_percentile": 0.4995737425404944,
+        "global_p": 0.4927536231884058,
+        "within_subject_percentile": 0.5442232630757221,
+        "within_subject_p": 0.16741629185407297
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "global_percentile": 0.5106560106560106,
+        "global_p": 0.37881059470264866,
+        "within_subject_percentile": 0.5004566210045662,
+        "within_subject_p": 0.4942528735632184
+      },
+      "collapse": {
+        "distinct_top1_concepts": 112,
+        "most_common_top1_share": 0.03870967741935484,
+        "most_common": [
+          [
+            "toucan",
+            6
+          ],
+          [
+            "workbench",
+            5
+          ],
+          [
+            "coverall",
+            4
+          ],
+          [
+            "steering wheel",
+            4
+          ],
+          [
+            "parsley",
+            4
+          ]
+        ]
+      },
+      "concept_test": {
+        "n_dreams_with_concepts": 83,
+        "mean_concept_percentile": 0.4647332427951938,
+        "perm_p": 0.8841158841158842,
+        "null_mean": 0.4937473931033671,
+        "top_mentioned": [
+          [
+            "girl",
+            7
+          ],
+          [
+            "car",
+            7
+          ],
+          [
+            "game",
+            6
+          ],
+          [
+            "man",
+            5
+          ],
+          [
+            "wood",
+            4
+          ],
+          [
+            "bed",
+            4
+          ],
+          [
+            "wall",
+            3
+          ],
+          [
+            "rope",
+            3
+          ],
+          [
+            "glass",
+            3
+          ],
+          [
+            "money",
+            3
+          ],
+          [
+            "tree",
+            3
+          ],
+          [
+            "ball",
+            3
+          ],
+          [
+            "soccer ball",
+            3
+          ],
+          [
+            "baseball",
+            3
+          ],
+          [
+            "window",
+            2
+          ],
+          [
+            "cart",
+            2
+          ],
+          [
+            "boat",
+            2
+          ],
+          [
+            "table",
+            2
+          ],
+          [
+            "clothes",
+            2
+          ],
+          [
+            "door",
+            2
+          ],
+          [
+            "dresser",
+            2
+          ],
+          [
+            "bush",
+            2
+          ],
+          [
+            "cat",
+            2
+          ],
+          [
+            "bell",
+            2
+          ],
+          [
+            "paper",
+            2
+          ]
+        ]
+      }
+    }
+  },
+  "summary": [
+    "strong|adabn=off|mean            primary pct 0.491 (p=0.955) within 0.487 (p=0.918) | distinct top1   9 share 0.53 | concepts 0.512 (p=0.594, n=83)",
+    "strong|adabn=off|center          primary pct 0.463 (p=0.939) within 0.449 (p=0.972) | distinct top1  92 share 0.12 | concepts 0.479 (p=0.714, n=83)",
+    "strong|adabn=off|colz            primary pct 0.469 (p=0.914) within 0.468 (p=0.881) | distinct top1 130 share 0.02 | concepts 0.476 (p=0.793, n=83)",
+    "strong|adabn=off|win_colz        primary pct 0.460 (p=0.950) within 0.451 (p=0.968) | distinct top1 117 share 0.03 | concepts 0.498 (p=0.540, n=83)",
+    "strong|adabn=on|mean             primary pct 0.493 (p=0.849) within 0.483 (p=0.968) | distinct top1  20 share 0.35 | concepts 0.478 (p=0.605, n=83)",
+    "strong|adabn=on|center           primary pct 0.479 (p=0.821) within 0.476 (p=0.813) | distinct top1  95 share 0.07 | concepts 0.485 (p=0.568, n=83)",
+    "strong|adabn=on|colz             primary pct 0.482 (p=0.786) within 0.472 (p=0.847) | distinct top1 129 share 0.04 | concepts 0.494 (p=0.490, n=83)",
+    "strong|adabn=on|win_colz         primary pct 0.472 (p=0.884) within 0.457 (p=0.945) | distinct top1 118 share 0.03 | concepts 0.504 (p=0.435, n=83)",
+    "nice|adabn=off|mean              primary pct 0.496 (p=0.918) within 0.501 (p=0.441) | distinct top1   3 share 0.50 | concepts 0.534 (p=0.986, n=83)",
+    "nice|adabn=off|center            primary pct 0.459 (p=0.964) within 0.467 (p=0.889) | distinct top1 100 share 0.14 | concepts 0.446 (p=0.969, n=83)",
+    "nice|adabn=off|colz              primary pct 0.459 (p=0.961) within 0.460 (p=0.932) | distinct top1 131 share 0.02 | concepts 0.455 (p=0.941, n=83)",
+    "nice|adabn=off|win_colz          primary pct 0.453 (p=0.977) within 0.462 (p=0.926) | distinct top1 111 share 0.04 | concepts 0.461 (p=0.902, n=83)",
+    "nice|adabn=on|mean               primary pct 0.487 (p=0.976) within 0.488 (p=0.880) | distinct top1  11 share 0.28 | concepts 0.445 (p=0.911, n=83)",
+    "nice|adabn=on|center             primary pct 0.460 (p=0.955) within 0.461 (p=0.940) | distinct top1  90 share 0.15 | concepts 0.446 (p=0.968, n=83)",
+    "nice|adabn=on|colz               primary pct 0.462 (p=0.947) within 0.462 (p=0.925) | distinct top1 123 share 0.03 | concepts 0.457 (p=0.917, n=83)",
+    "nice|adabn=on|win_colz           primary pct 0.453 (p=0.978) within 0.451 (p=0.978) | distinct top1 112 share 0.04 | concepts 0.465 (p=0.884, n=83)"
+  ],
+  "minutes": 7.6
+}

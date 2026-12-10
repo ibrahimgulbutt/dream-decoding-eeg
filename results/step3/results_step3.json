@@ -1,0 +1,518 @@
+{
+  "config": {
+    "windows": [
+      30,
+      10,
+      60
+    ],
+    "refs": [
+      "average",
+      "none"
+    ],
+    "min_words": 8,
+    "n_perm": 10000,
+    "clip": "openai/clip-vit-large-patch14",
+    "channels": [
+      "Pz",
+      "P3",
+      "P7",
+      "O1",
+      "Oz",
+      "O2",
+      "P4",
+      "P8",
+      "P1",
+      "P5",
+      "PO7",
+      "PO3",
+      "POz",
+      "PO4",
+      "PO8",
+      "P6",
+      "P2"
+    ]
+  },
+  "runs": {
+    "ref=average_last30s": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "n_subjects": 27,
+        "global_percentile": 0.4961876832844574,
+        "global_p": 0.9154084591540846,
+        "global_null_mean": 0.5000417260159196,
+        "within_subject_percentile": 0.5008915687487115,
+        "within_subject_p": 0.45085491450854914,
+        "within_null_mean": 0.5000859799525871
+      },
+      "all_with_report": {
+        "n": 233,
+        "n_subjects": 28,
+        "global_percentile": 0.4966331212076365,
+        "global_p": 0.9054094590540946,
+        "global_null_mean": 0.5000218014651472,
+        "within_subject_percentile": 0.5013090748069289,
+        "within_subject_p": 0.39846015398460155,
+        "within_null_mean": 0.5000252368101616
+      },
+      "REM": {
+        "n": 19,
+        "n_subjects": 14,
+        "global_percentile": 0.4941520467836257,
+        "global_p": 0.7995200479952005,
+        "global_null_mean": 0.5000748538011696,
+        "within_subject_percentile": 0.5,
+        "within_subject_p": 1.0,
+        "within_null_mean": 0.5
+      },
+      "N1": {
+        "n": 67,
+        "n_subjects": 24,
+        "global_percentile": 0.4943464495703302,
+        "global_p": 0.8869113088691131,
+        "global_null_mean": 0.5000241067390322,
+        "within_subject_percentile": 0.49666666666666665,
+        "within_subject_p": 0.6637336266373363,
+        "within_null_mean": 0.4999735555555556
+      },
+      "N2N3": {
+        "n": 69,
+        "n_subjects": 23,
+        "global_percentile": 0.4961636828644501,
+        "global_p": 0.8224177582241776,
+        "global_null_mean": 0.5000278559249787,
+        "within_subject_percentile": 0.5013661202185792,
+        "within_subject_p": 0.43425657434256576,
+        "within_null_mean": 0.4999301912568306
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "n_subjects": 23,
+        "global_percentile": 0.4981684981684981,
+        "global_p": 0.6334366563343665,
+        "global_null_mean": 0.4999706793206794,
+        "within_subject_percentile": 0.489041095890411,
+        "within_subject_p": 0.8097190280971903,
+        "within_null_mean": 0.49992707762557076
+      }
+    },
+    "ref=average_last10s": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "n_subjects": 27,
+        "global_percentile": 0.4962714704650189,
+        "global_p": 0.8224177582241776,
+        "global_null_mean": 0.49999744868035184,
+        "within_subject_percentile": 0.5005509641873279,
+        "within_subject_p": 0.4744525547445255,
+        "within_null_mean": 0.5000040871376099
+      },
+      "all_with_report": {
+        "n": 233,
+        "n_subjects": 28,
+        "global_percentile": 0.49593014651472545,
+        "global_p": 0.8728127187281272,
+        "global_null_mean": 0.4999865546840314,
+        "within_subject_percentile": 0.49593358477478644,
+        "within_subject_p": 0.7752224777522247,
+        "within_null_mean": 0.4999652759662846
+      },
+      "REM": {
+        "n": 19,
+        "n_subjects": 14,
+        "global_percentile": 0.4970760233918129,
+        "global_p": 0.6263373662633737,
+        "global_null_mean": 0.5000342105263158,
+        "within_subject_percentile": 0.5,
+        "within_subject_p": 1.0,
+        "within_null_mean": 0.5
+      },
+      "N1": {
+        "n": 67,
+        "n_subjects": 24,
+        "global_percentile": 0.5056535504296698,
+        "global_p": 0.2181781821817818,
+        "global_null_mean": 0.5000433740388964,
+        "within_subject_percentile": 0.5027777777777778,
+        "within_subject_p": 0.43125687431256876,
+        "within_null_mean": 0.5000204722222222
+      },
+      "N2N3": {
+        "n": 69,
+        "n_subjects": 23,
+        "global_percentile": 0.4901960784313726,
+        "global_p": 0.9462053794620537,
+        "global_null_mean": 0.5000039002557545,
+        "within_subject_percentile": 0.5013661202185792,
+        "within_subject_p": 0.44315568443155684,
+        "within_null_mean": 0.4999879430132709
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "n_subjects": 23,
+        "global_percentile": 0.49567099567099565,
+        "global_p": 0.708029197080292,
+        "global_null_mean": 0.49989718614718615,
+        "within_subject_percentile": 0.47914764079147637,
+        "within_subject_p": 0.9435056494350565,
+        "within_null_mean": 0.5000689497716895
+      }
+    },
+    "ref=average_last60s": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "n_subjects": 27,
+        "global_percentile": 0.4948051948051948,
+        "global_p": 0.9851014898510149,
+        "global_null_mean": 0.5000080435693338,
+        "within_subject_percentile": 0.4971186821836172,
+        "within_subject_p": 0.6082391760823918,
+        "within_null_mean": 0.50002518606754
+      },
+      "all_with_report": {
+        "n": 233,
+        "n_subjects": 28,
+        "global_percentile": 0.4976875832470031,
+        "global_p": 0.8475152484751525,
+        "global_null_mean": 0.499992892555868,
+        "within_subject_percentile": 0.5030485727910621,
+        "within_subject_p": 0.24967503249675033,
+        "within_null_mean": 0.49998849121193545
+      },
+      "REM": {
+        "n": 19,
+        "n_subjects": 14,
+        "global_percentile": 0.4941520467836257,
+        "global_p": 0.8026197380261973,
+        "global_null_mean": 0.4998540935672514,
+        "within_subject_percentile": 0.5,
+        "within_subject_p": 1.0,
+        "within_null_mean": 0.5
+      },
+      "N1": {
+        "n": 67,
+        "n_subjects": 24,
+        "global_percentile": 0.4954771596562642,
+        "global_p": 0.8607139286071392,
+        "global_null_mean": 0.5000128674807779,
+        "within_subject_percentile": 0.4875,
+        "within_subject_p": 0.6596340365963403,
+        "within_null_mean": 0.5000399166666667
+      },
+      "N2N3": {
+        "n": 69,
+        "n_subjects": 23,
+        "global_percentile": 0.4950980392156863,
+        "global_p": 0.9089091090890911,
+        "global_null_mean": 0.5000088235294117,
+        "within_subject_percentile": 0.48536299765807955,
+        "within_subject_p": 0.7028297170282972,
+        "within_null_mean": 0.5002271779859484
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "n_subjects": 23,
+        "global_percentile": 0.5028305028305028,
+        "global_p": 0.3013698630136986,
+        "global_null_mean": 0.5000168664668665,
+        "within_subject_percentile": 0.49878234398782334,
+        "within_subject_p": 0.5349465053494651,
+        "within_null_mean": 0.5000035007610351
+      }
+    },
+    "ref=none_last30s": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "n_subjects": 27,
+        "global_percentile": 0.4956849602010892,
+        "global_p": 0.9401059894010599,
+        "global_null_mean": 0.5000219061583577,
+        "within_subject_percentile": 0.49592562920485,
+        "within_subject_p": 0.7410258974102589,
+        "within_null_mean": 0.49999114236052544
+      },
+      "all_with_report": {
+        "n": 233,
+        "n_subjects": 28,
+        "global_percentile": 0.496984608554092,
+        "global_p": 0.883011698830117,
+        "global_null_mean": 0.5000207692023088,
+        "within_subject_percentile": 0.5035869114195294,
+        "within_subject_p": 0.22097790220977903,
+        "within_null_mean": 0.5000453300788387
+      },
+      "REM": {
+        "n": 19,
+        "n_subjects": 14,
+        "global_percentile": 0.4970760233918128,
+        "global_p": 0.6925307469253075,
+        "global_null_mean": 0.5000576023391813,
+        "within_subject_percentile": 0.5,
+        "within_subject_p": 1.0,
+        "within_null_mean": 0.5
+      },
+      "N1": {
+        "n": 67,
+        "n_subjects": 24,
+        "global_percentile": 0.4961555857078244,
+        "global_p": 0.7893210678932107,
+        "global_null_mean": 0.49998132066938034,
+        "within_subject_percentile": 0.5066666666666667,
+        "within_subject_p": 0.27217278272172785,
+        "within_null_mean": 0.4999389166666667
+      },
+      "N2N3": {
+        "n": 69,
+        "n_subjects": 23,
+        "global_percentile": 0.49722932651321405,
+        "global_p": 0.7471252874712528,
+        "global_null_mean": 0.4999304560954817,
+        "within_subject_percentile": 0.48263075722092114,
+        "within_subject_p": 0.7906209379062094,
+        "within_null_mean": 0.5001663544106167
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "n_subjects": 23,
+        "global_percentile": 0.4976689976689977,
+        "global_p": 0.6686331366863314,
+        "global_null_mean": 0.5000507159507159,
+        "within_subject_percentile": 0.5179604261796042,
+        "within_subject_p": 0.08869113088691132,
+        "within_null_mean": 0.5000605175038052
+      }
+    },
+    "ref=none_last10s": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "n_subjects": 27,
+        "global_percentile": 0.49333891914537076,
+        "global_p": 0.9516048395160484,
+        "global_null_mean": 0.4999781860075409,
+        "within_subject_percentile": 0.4945081613912783,
+        "within_subject_p": 0.7786221377862214,
+        "within_null_mean": 0.5000063288497217
+      },
+      "all_with_report": {
+        "n": 233,
+        "n_subjects": 28,
+        "global_percentile": 0.49665162054166045,
+        "global_p": 0.8235176482351765,
+        "global_null_mean": 0.5000042011987569,
+        "within_subject_percentile": 0.4974219509627234,
+        "within_subject_p": 0.6873312668733127,
+        "within_null_mean": 0.5000951954090259
+      },
+      "REM": {
+        "n": 19,
+        "n_subjects": 14,
+        "global_percentile": 0.47368421052631576,
+        "global_p": 0.9908009199080092,
+        "global_null_mean": 0.5000973684210526,
+        "within_subject_percentile": 0.5,
+        "within_subject_p": 1.0,
+        "within_null_mean": 0.5
+      },
+      "N1": {
+        "n": 67,
+        "n_subjects": 24,
+        "global_percentile": 0.5009045680687472,
+        "global_p": 0.44645535446455353,
+        "global_null_mean": 0.4998925146992311,
+        "within_subject_percentile": 0.5111111111111111,
+        "within_subject_p": 0.26917308269173085,
+        "within_null_mean": 0.4999033611111111
+      },
+      "N2N3": {
+        "n": 69,
+        "n_subjects": 23,
+        "global_percentile": 0.49339300937766406,
+        "global_p": 0.8757124287571243,
+        "global_null_mean": 0.5000401108269394,
+        "within_subject_percentile": 0.49355971896955503,
+        "within_subject_p": 0.7536246375362464,
+        "within_null_mean": 0.4998466042154567
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "n_subjects": 23,
+        "global_percentile": 0.5033300033300032,
+        "global_p": 0.3388661133886611,
+        "global_null_mean": 0.5000810522810523,
+        "within_subject_percentile": 0.5053272450532724,
+        "within_subject_p": 0.3481651834816518,
+        "within_null_mean": 0.49985156773211564
+      }
+    },
+    "ref=none_last60s": {
+      "primary_sleep_with_report": {
+        "n": 155,
+        "n_subjects": 27,
+        "global_percentile": 0.49321323837452874,
+        "global_p": 0.9974002599740026,
+        "global_null_mean": 0.4999776539589443,
+        "within_subject_percentile": 0.4974201664136729,
+        "within_subject_p": 0.5921407859214078,
+        "within_null_mean": 0.49995237116058544
+      },
+      "all_with_report": {
+        "n": 233,
+        "n_subjects": 28,
+        "global_percentile": 0.4961521385230132,
+        "global_p": 0.9583041695830417,
+        "global_null_mean": 0.5000582821518424,
+        "within_subject_percentile": 0.503084647827137,
+        "within_subject_p": 0.23817618238176183,
+        "within_null_mean": 0.49993875257789416
+      },
+      "REM": {
+        "n": 19,
+        "n_subjects": 14,
+        "global_percentile": 0.4970760233918128,
+        "global_p": 0.698030196980302,
+        "global_null_mean": 0.49995,
+        "within_subject_percentile": 0.5,
+        "within_subject_p": 1.0,
+        "within_null_mean": 0.5
+      },
+      "N1": {
+        "n": 67,
+        "n_subjects": 24,
+        "global_percentile": 0.4916327453640885,
+        "global_p": 0.9804019598040196,
+        "global_null_mean": 0.49997075983717776,
+        "within_subject_percentile": 0.49083333333333334,
+        "within_subject_p": 0.6236376362363764,
+        "within_null_mean": 0.5000081111111112
+      },
+      "N2N3": {
+        "n": 69,
+        "n_subjects": 23,
+        "global_percentile": 0.49403239556692247,
+        "global_p": 0.9555044495550445,
+        "global_null_mean": 0.4999978260869566,
+        "within_subject_percentile": 0.5017564402810305,
+        "within_subject_p": 0.41505849415058493,
+        "within_null_mean": 0.5000572326307572
+      },
+      "wake_last_epoch": {
+        "n": 78,
+        "n_subjects": 23,
+        "global_percentile": 0.49866799866799866,
+        "global_p": 0.6155384461553844,
+        "global_null_mean": 0.4999941058941059,
+        "within_subject_percentile": 0.5079147640791475,
+        "within_subject_p": 0.24887511248875113,
+        "within_null_mean": 0.5001209741248097
+      }
+    }
+  },
+  "concept_test_primary": {
+    "n_dreams_with_concepts": 102,
+    "mean_concept_percentile": 0.574695303003928,
+    "perm_p": 0.9050949050949051,
+    "null_mean": 0.5788888735725932,
+    "top_mentioned": [
+      [
+        "can",
+        28
+      ],
+      [
+        "saw",
+        8
+      ],
+      [
+        "girl",
+        7
+      ],
+      [
+        "car",
+        7
+      ],
+      [
+        "game",
+        6
+      ],
+      [
+        "man",
+        5
+      ],
+      [
+        "wood",
+        4
+      ],
+      [
+        "bed",
+        4
+      ],
+      [
+        "face",
+        4
+      ],
+      [
+        "wall",
+        3
+      ],
+      [
+        "rope",
+        3
+      ],
+      [
+        "glass",
+        3
+      ],
+      [
+        "money",
+        3
+      ],
+      [
+        "tree",
+        3
+      ],
+      [
+        "ball",
+        3
+      ],
+      [
+        "soccer ball",
+        3
+      ],
+      [
+        "baseball",
+        3
+      ],
+      [
+        "key",
+        3
+      ],
+      [
+        "window",
+        2
+      ],
+      [
+        "block",
+        2
+      ],
+      [
+        "cart",
+        2
+      ],
+      [
+        "boat",
+        2
+      ],
+      [
+        "table",
+        2
+      ],
+      [
+        "clothes",
+        2
+      ],
+      [
+        "door",
+        2
+      ]
+    ]
+  },
+  "minutes": 10.4
+}

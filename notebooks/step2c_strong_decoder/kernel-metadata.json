@@ -1,0 +1,21 @@
+{
+  "id": "ibrahimgulbutt/dreamdecoding-step2c-strong-decoder",
+  "title": "dreamdecoding-step2c-strong-decoder",
+  "code_file": "step2c_strong_decoder.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [
+    "ibrahimgulbutt/dreamdecoding-step2-things-eeg-clip"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

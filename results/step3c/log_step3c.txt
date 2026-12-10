@@ -1,0 +1,86 @@
+18:42:12 decoder nice from /kaggle/input/notebooks/ibrahimgulbutt/dreamdecoding-step2-things-eeg-clip/eeg_clip_all_subjects.pt
+18:42:12 decoder strong from /kaggle/input/notebooks/ibrahimgulbutt/dreamdecoding-step2c-strong-decoder/eeg_clip_strong.pt
+18:42:13 downloading Zhang & Wamsley 2019.zip 1049 MB
+18:43:57 primary dreams 155
+18:43:57 stage Counter({np.str_('N2N3'): 69, np.str_('1'): 67, np.str_('5'): 19}) protocol Counter({np.str_('SO'): 108, np.str_('Morning'): 19, np.str_('REM'): 17, np.str_('NREM'): 11})
+18:44:04 nice|colz          null within none(global)   : obs 0.459 null 0.500 (sd 0.023) p2=0.081
+18:44:04 nice|colz          null within stage          : obs 0.459 null 0.502 (sd 0.023) p2=0.064
+18:44:05 nice|colz          null within protocol       : obs 0.459 null 0.499 (sd 0.024) p2=0.091
+18:44:05 nice|colz          null within length_tertile : obs 0.459 null 0.489 (sd 0.023) p2=0.199
+18:44:06 nice|colz          null within subject        : obs 0.459 null 0.485 (sd 0.019) p2=0.174
+18:44:07 nice|colz          null within stage_x_length : obs 0.459 null 0.493 (sd 0.022) p2=0.125
+18:44:07 nice|colz          pairs sharing stage          : same -0.013 diff +0.010 (same-diff -0.023); own pairs -0.091
+18:44:07 nice|colz          pairs sharing protocol       : same -0.137 diff +0.146 (same-diff -0.283); own pairs -0.091
+18:44:07 nice|colz          pairs sharing subject        : same -0.071 diff +0.004 (same-diff -0.074); own pairs -0.091
+18:44:07 nice|colz          pairs sharing length_tertile : same -0.016 diff +0.009 (same-diff -0.025); own pairs -0.091
+18:44:08 nice|colz          residualized [stage                         ]: pct 0.462 (p_above=0.946) within 0.462 (p=0.919)
+18:44:10 nice|colz          residualized [stage+protocol                ]: pct 0.469 (p_above=0.905) within 0.470 (p=0.875)
+18:44:12 nice|colz          residualized [stage+protocol+length         ]: pct 0.475 (p_above=0.858) within 0.469 (p=0.873)
+18:44:14 nice|colz          residualized [stage+protocol+length+subject ]: pct 0.486 (p_above=0.733) within 0.486 (p=0.686)
+18:44:14 nice|colz          own-pct correlations: {'report_log_length': '+0.04 (p=0.656)', 'rel_delta': '+0.05 (p=0.539)', 'rel_theta': '+0.08 (p=0.328)', 'rel_alpha': '-0.02 (p=0.813)', 'rel_sigma': '-0.04 (p=0.633)', 'rel_beta': '-0.19 (p=0.019)'}
+18:44:14 nice|colz          own pct by stage {np.str_('1'): 0.4307036247334755, np.str_('5'): 0.46514012303485996, np.str_('N2N3'): 0.4847543760587238} by protocol {np.str_('Morning'): 0.5174299384825701, np.str_('NREM'): 0.5430932703659975, np.str_('REM'): 0.4736440030557678, np.str_('SO'): 0.43783068783068785}
+18:44:14 nice|win_colz      null within none(global)   : obs 0.453 null 0.500 (sd 0.023) p2=0.042
+18:44:15 nice|win_colz      null within stage          : obs 0.453 null 0.504 (sd 0.023) p2=0.029
+18:44:15 nice|win_colz      null within protocol       : obs 0.453 null 0.501 (sd 0.023) p2=0.043
+18:44:16 nice|win_colz      null within length_tertile : obs 0.453 null 0.488 (sd 0.023) p2=0.133
+18:44:17 nice|win_colz      null within subject        : obs 0.453 null 0.475 (sd 0.019) p2=0.271
+18:44:17 nice|win_colz      null within stage_x_length : obs 0.453 null 0.491 (sd 0.022) p2=0.090
+18:44:17 nice|win_colz      pairs sharing stage          : same -0.004 diff +0.004 (same-diff -0.008); own pairs -0.099
+18:44:17 nice|win_colz      pairs sharing protocol       : same -0.128 diff +0.137 (same-diff -0.266); own pairs -0.099
+18:44:17 nice|win_colz      pairs sharing subject        : same -0.059 diff +0.003 (same-diff -0.062); own pairs -0.099
+18:44:17 nice|win_colz      pairs sharing length_tertile : same -0.011 diff +0.006 (same-diff -0.017); own pairs -0.099
+18:44:19 nice|win_colz      residualized [stage                         ]: pct 0.462 (p_above=0.944) within 0.462 (p=0.932)
+18:44:21 nice|win_colz      residualized [stage+protocol                ]: pct 0.469 (p_above=0.909) within 0.470 (p=0.884)
+18:44:23 nice|win_colz      residualized [stage+protocol+length         ]: pct 0.475 (p_above=0.863) within 0.469 (p=0.875)
+18:44:24 nice|win_colz      residualized [stage+protocol+length+subject ]: pct 0.486 (p_above=0.726) within 0.486 (p=0.677)
+18:44:24 nice|win_colz      own-pct correlations: {'report_log_length': '+0.10 (p=0.228)', 'rel_delta': '+0.11 (p=0.166)', 'rel_theta': '+0.07 (p=0.364)', 'rel_alpha': '-0.06 (p=0.435)', 'rel_sigma': '-0.08 (p=0.304)', 'rel_beta': '-0.22 (p=0.007)'}
+18:44:24 nice|win_colz      own pct by stage {np.str_('1'): 0.40269432060476834, np.str_('5'): 0.48974709501025293, np.str_('N2N3'): 0.4927536231884058} by protocol {np.str_('Morning'): 0.5338345864661654, np.str_('NREM'): 0.6192443919716647, np.str_('REM'): 0.4083269671504966, np.str_('SO'): 0.4295334295334295}
+18:44:25 strong|colz        null within none(global)   : obs 0.469 null 0.500 (sd 0.023) p2=0.180
+18:44:26 strong|colz        null within stage          : obs 0.469 null 0.499 (sd 0.022) p2=0.176
+18:44:26 strong|colz        null within protocol       : obs 0.469 null 0.496 (sd 0.023) p2=0.223
+18:44:27 strong|colz        null within length_tertile : obs 0.469 null 0.501 (sd 0.023) p2=0.149
+18:44:28 strong|colz        null within subject        : obs 0.469 null 0.497 (sd 0.019) p2=0.135
+18:44:28 strong|colz        null within stage_x_length : obs 0.469 null 0.492 (sd 0.022) p2=0.280
+18:44:28 strong|colz        pairs sharing stage          : same -0.035 diff +0.023 (same-diff -0.058); own pairs -0.030
+18:44:28 strong|colz        pairs sharing protocol       : same -0.043 diff +0.046 (same-diff -0.089); own pairs -0.030
+18:44:28 strong|colz        pairs sharing subject        : same +0.030 diff -0.001 (same-diff +0.032); own pairs -0.030
+18:44:28 strong|colz        pairs sharing length_tertile : same +0.001 diff -0.000 (same-diff +0.001); own pairs -0.030
+18:44:30 strong|colz        residualized [stage                         ]: pct 0.459 (p_above=0.958) within 0.437 (p=0.990)
+18:44:32 strong|colz        residualized [stage+protocol                ]: pct 0.464 (p_above=0.938) within 0.443 (p=0.981)
+18:44:34 strong|colz        residualized [stage+protocol+length         ]: pct 0.461 (p_above=0.954) within 0.453 (p=0.966)
+18:44:35 strong|colz        residualized [stage+protocol+length+subject ]: pct 0.465 (p_above=0.935) within 0.441 (p=0.970)
+18:44:35 strong|colz        own-pct correlations: {'report_log_length': '+0.05 (p=0.567)', 'rel_delta': '+0.02 (p=0.761)', 'rel_theta': '+0.11 (p=0.176)', 'rel_alpha': '-0.00 (p=0.962)', 'rel_sigma': '-0.02 (p=0.782)', 'rel_beta': '-0.09 (p=0.269)'}
+18:44:35 strong|colz        own pct by stage {np.str_('1'): 0.46055437100213215, np.str_('5'): 0.33595352016404645, np.str_('N2N3'): 0.512892904197252} by protocol {np.str_('Morning'): 0.40533151059466843, np.str_('NREM'): 0.5548996458087369, np.str_('REM'): 0.3915202444614209, np.str_('SO'): 0.483044733044733}
+18:44:36 strong|win_colz    null within none(global)   : obs 0.460 null 0.500 (sd 0.023) p2=0.084
+18:44:36 strong|win_colz    null within stage          : obs 0.460 null 0.502 (sd 0.023) p2=0.064
+18:44:37 strong|win_colz    null within protocol       : obs 0.460 null 0.498 (sd 0.023) p2=0.096
+18:44:37 strong|win_colz    null within length_tertile : obs 0.460 null 0.503 (sd 0.023) p2=0.057
+18:44:38 strong|win_colz    null within subject        : obs 0.460 null 0.486 (sd 0.019) p2=0.167
+18:44:39 strong|win_colz    null within stage_x_length : obs 0.460 null 0.495 (sd 0.021) p2=0.103
+18:44:39 strong|win_colz    pairs sharing stage          : same -0.017 diff +0.012 (same-diff -0.029); own pairs -0.078
+18:44:39 strong|win_colz    pairs sharing protocol       : same -0.056 diff +0.061 (same-diff -0.117); own pairs -0.078
+18:44:39 strong|win_colz    pairs sharing subject        : same -0.010 diff +0.001 (same-diff -0.011); own pairs -0.078
+18:44:39 strong|win_colz    pairs sharing length_tertile : same +0.009 diff -0.003 (same-diff +0.012); own pairs -0.078
+18:44:41 strong|win_colz    residualized [stage                         ]: pct 0.459 (p_above=0.959) within 0.437 (p=0.991)
+18:44:43 strong|win_colz    residualized [stage+protocol                ]: pct 0.464 (p_above=0.938) within 0.443 (p=0.980)
+18:44:44 strong|win_colz    residualized [stage+protocol+length         ]: pct 0.461 (p_above=0.951) within 0.453 (p=0.963)
+18:44:46 strong|win_colz    residualized [stage+protocol+length+subject ]: pct 0.465 (p_above=0.931) within 0.441 (p=0.974)
+18:44:46 strong|win_colz    own-pct correlations: {'report_log_length': '+0.08 (p=0.332)', 'rel_delta': '+0.11 (p=0.182)', 'rel_theta': '+0.13 (p=0.100)', 'rel_alpha': '-0.07 (p=0.406)', 'rel_sigma': '-0.10 (p=0.197)', 'rel_beta': '-0.15 (p=0.069)'}
+18:44:46 strong|win_colz    own pct by stage {np.str_('1'): 0.4502810622213608, np.str_('5'): 0.41455912508544085, np.str_('N2N3'): 0.48183700357613396} by protocol {np.str_('Morning'): 0.3520164046479836, np.str_('NREM'): 0.6363636363636364, np.str_('REM'): 0.393048128342246, np.str_('SO'): 0.47150072150072153}
+18:44:47 strong|mean        null within none(global)   : obs 0.491 null 0.500 (sd 0.005) p2=0.089
+18:44:47 strong|mean        null within stage          : obs 0.491 null 0.499 (sd 0.005) p2=0.107
+18:44:48 strong|mean        null within protocol       : obs 0.491 null 0.499 (sd 0.005) p2=0.104
+18:44:48 strong|mean        null within length_tertile : obs 0.491 null 0.500 (sd 0.005) p2=0.083
+18:44:49 strong|mean        null within subject        : obs 0.491 null 0.500 (sd 0.004) p2=0.042
+18:44:50 strong|mean        null within stage_x_length : obs 0.491 null 0.498 (sd 0.005) p2=0.147
+18:44:50 strong|mean        pairs sharing stage          : same +0.035 diff -0.023 (same-diff +0.058); own pairs -0.018
+18:44:50 strong|mean        pairs sharing protocol       : same +0.066 diff -0.069 (same-diff +0.135); own pairs -0.018
+18:44:50 strong|mean        pairs sharing subject        : same -0.000 diff +0.000 (same-diff -0.000); own pairs -0.018
+18:44:50 strong|mean        pairs sharing length_tertile : same -0.003 diff +0.001 (same-diff -0.004); own pairs -0.018
+18:44:51 strong|mean        residualized [stage                         ]: pct 0.461 (p_above=0.953) within 0.451 (p=0.963)
+18:44:53 strong|mean        residualized [stage+protocol                ]: pct 0.466 (p_above=0.936) within 0.446 (p=0.980)
+18:44:55 strong|mean        residualized [stage+protocol+length         ]: pct 0.463 (p_above=0.949) within 0.454 (p=0.953)
+18:44:57 strong|mean        residualized [stage+protocol+length+subject ]: pct 0.464 (p_above=0.922) within 0.452 (p=0.950)
+18:44:57 strong|mean        own-pct correlations: {'report_log_length': '+0.04 (p=0.607)', 'rel_delta': '+0.05 (p=0.525)', 'rel_theta': '+0.11 (p=0.193)', 'rel_alpha': '-0.11 (p=0.167)', 'rel_sigma': '-0.03 (p=0.711)', 'rel_beta': '-0.05 (p=0.512)'}
+18:44:57 strong|mean        own pct by stage {np.str_('1'): 0.5065904245008722, np.str_('5'): 0.3684210526315789, np.str_('N2N3'): 0.5092226613965745} by protocol {np.str_('Morning'): 0.42412850307587147, np.str_('NREM'): 0.4905548996458087, np.str_('REM'): 0.4052711993888464, np.str_('SO'): 0.516053391053391}
+18:44:57 band power vs report length / by stage {'delta': {'rho': 0.09487326738513428, 'p': 0.24029396910929052, 'by_stage': {np.str_('1'): 0.5581587445258246, np.str_('5'): 0.5678172073760187, np.str_('N2N3'): 0.6789976569847215}}, 'theta': {'rho': 0.17831081699610662, 'p': 0.026432158040546064, 'by_stage': {np.str_('1'): 0.17141754749024898, np.str_('5'): 0.1548617839738488, np.str_('N2N3'): 0.15352753486170864}}, 'alpha': {'rho': 0.0016083492585419403, 'p': 0.9841536865820147, 'by_stage': {np.str_('1'): 0.13873639395945872, np.str_('5'): 0.11219300640403028, np.str_('N2N3'): 0.08703273172019166}}, 'sigma': {'rho': -0.23761668143933648, 'p': 0.0029097219536017706, 'by_stage': {np.str_('1'): 0.04464117539461342, np.str_('5'): 0.03267142321220496, np.str_('N2N3'): 0.0321339138943551}}, 'beta': {'rho': -0.18935492267625484, 'p': 0.018286921847425062, 'by_stage': {np.str_('1'): 0.08704613862985429, np.str_('5'): 0.13245657903389715, np.str_('N2N3'): 0.04830816253902303}}}
