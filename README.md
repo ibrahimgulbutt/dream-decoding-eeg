@@ -6,6 +6,8 @@ We trained EEG→CLIP decoders on awake EEG (people viewing ~16,500 object image
 
 ![Awake vs dream results](figures/fig1_awake_vs_dream.png)
 
+🎬 **2-minute explainer video:** [video/dream_decoding_explainer.mp4](video/dream_decoding_explainer.mp4)
+
 ## Key findings
 
 1. **Pre-registered primary test: null.** Own-report percentile **0.496** (chance 0.5); within-subject 0.501, p = 0.45.
@@ -38,6 +40,7 @@ We trained EEG→CLIP decoders on awake EEG (people viewing ~16,500 object image
 | `results/` | Logs, JSON results, per-dream CSVs, trained decoders (`.pt`) |
 | `figures/` | Figures + the script that makes them |
 | `paper/` | Write-up (preprint draft) |
+| `video/` | Explainer video and its source (animated HTML scenes + narration script) |
 | `RESEARCH.md` | Full lab notebook: plan, pre-registration, every result and decision, in order |
 
 ## Reproduce

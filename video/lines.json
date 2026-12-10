@@ -1,0 +1,15 @@
+[
+ "Can AI read your dreams? We spent two days finding out, using only public data.",
+ "Your brain cells give off tiny electrical signals. Sensors on the head, called EEG, pick them up as wavy lines.",
+ "Seeing happens at the back of the head, so we used seventeen sensors there. One second of brain activity becomes a small grid of numbers.",
+ "Next, a map of meaning. An AI called CLIP places pictures and words on the same map, so things that mean the same land close together.",
+ "We taught a decoder with ten awake people viewing sixteen thousand five hundred pictures, until their brainwaves landed near what they saw.",
+ "Then came the dreams. In a sleep lab, people were woken up and asked what they were dreaming. We used one hundred and fifty five dreams from twenty seven people.",
+ "For each dream, we asked one question: is its brain signal closer to its own dream report than to everyone else's? Pure guessing scores zero point five.",
+ "We fixed the rules before looking. The result: zero point four nine six. Exactly random.",
+ "So we looked inside. The decoder was stuck, answering knitting needle for half of all dreams.",
+ "We removed that shared default answer, and built a decoder almost three times stronger on awake brains.",
+ "And still, dreams did not match. With this approach, less than about ten percent of the awake signal carries over to dreams.",
+ "Why? Seeing is not dreaming. Sleep brainwaves are different, EEG is blurry, and dream reports are imperfect.",
+ "An honest no is still useful science. All the code and results are open on GitHub."
+]

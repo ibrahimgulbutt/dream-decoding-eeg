@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#070b1f;overflow:hidden}
+  svg{display:block}
+  text{font-family:"DejaVu Sans",Arial,sans-serif}
+</style></head>
+<body>
+<svg id="root" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#0a0f2c"/><stop offset="0.55" stop-color="#151040"/><stop offset="1" stop-color="#05060f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9b8cff" stop-opacity="0.55"/><stop offset="1" stop-color="#9b8cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowC" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5ad1ff" stop-opacity="0.5"/><stop offset="1" stop-color="#5ad1ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="barA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb3ff"/><stop offset="1" stop-color="#257de0"/></linearGradient>
+    <linearGradient id="barB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffab70"/><stop offset="1" stop-color="#f47230"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#bg)"/>
+  <g id="stars"></g>
+  <g id="hdr"><text id="kicker" x="540" y="150" text-anchor="middle" font-size="30" fill="#9b8cff" letter-spacing="6">DREAM DECODING · OPEN RESEARCH</text>
+    <rect id="prog" x="90" y="190" width="0" height="6" rx="3" fill="#5ad1ff"/>
+    <rect x="90" y="190" width="900" height="6" rx="3" fill="#ffffff" opacity="0.08"/></g>
+  <g id="title"><text id="titleText" x="540" y="330" text-anchor="middle" font-size="64" font-weight="bold" fill="#ffffff"></text></g>
+  <g id="stage"></g>
+  <g id="cap">
+    <rect x="60" y="1620" width="960" height="230" rx="28" fill="#000000" opacity="0.35"/>
+    <text id="capText" x="540" y="1690" text-anchor="middle" font-size="40" fill="#ffffff"></text>
+  </g>
+</svg>
+<script>
+const LINES = __LINES__;
+const DURS = __DURS__;
+const GAP = 0.6, LEAD = 0.5;
+const CUES = []; let acc = LEAD;
+for (const d of DURS) { CUES.push(acc); acc += d + GAP; }
+CUES.push(acc);
+const DUR = acc + 1.2;
+const TITLES = ["Can AI read your dreams?", "Brain signals: EEG", "A 1-second brain snapshot", "A map of meaning (CLIP)",
+  "Teaching the decoder", "The dream data", "The dream test", "The result", "The decoder got stuck",
+  "The fixes", "Dreams: still no match", "Why might it fail?", "An honest no"];
+
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  (parent || $("stage")).appendChild(e); return e;
+}
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+// appear: opacity + rise between t0 and t0+d
+function show(e, t, t0, d = 0.5, dy = 30) {
+  const p = ease((t - t0) / d);
+  e.setAttribute("opacity", p);
+  const base = e.dataset.tf || "";
+  e.setAttribute("transform", `${base} translate(0 ${(1 - p) * dy})`);
+}
+function grp(parent, tf) { const g = el("g", tf ? { transform: tf } : {}, parent); if (tf) g.dataset.tf = tf; return g; }
+
+// ---------------- stars ----------------
+const STARS = [];
+(function () { let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 90; i++) STARS.push(el("circle", { cx: r() * 1080, cy: r() * 1600, r: 0.8 + r() * 2.2, fill: "#ffffff" }, $("stars")));
+  STARS.forEach((c, i) => c.dataset.ph = (i * 1.7) % 6.28); })();
+
+// ---------------- scenes ----------------
+const SC = [];
+function scene(build, update) { const g = el("g", { opacity: 0 }, $("stage")); const st = build(g) || {}; SC.push({ g, st, update }); }
+
+// 0 hook
+scene(g => {
+  const s = {};
+  s.halo = el("circle", { cx: 540, cy: 860, r: 330, fill: "url(#glow)" }, g);
+  s.moon = el("path", { d: "M600 620 A260 260 0 1 0 600 1100 A200 200 0 1 1 600 620 Z", fill: "#f4f1ff" }, g);
+  s.q = el("text", { x: 700, y: 900, "font-size": 260, "font-weight": "bold", fill: "#5ad1ff", "text-anchor": "middle" }, g, "?");
+  s.z = [0, 1, 2].map(i => el("text", { x: 380 + i * 50, y: 640 - i * 60, "font-size": 50 + i * 16, fill: "#9b8cff", "font-weight": "bold" }, g, "z"));
+  s.sub = el("text", { x: 540, y: 1340, "text-anchor": "middle", "font-size": 44, fill: "#cfd3ff" }, g, "A real experiment, with public data");
+  return s;
+}, (s, t) => {
+  show(s.moon, t, 0.1, 0.9, 40); s.halo.setAttribute("opacity", 0.6 + 0.4 * Math.sin(t * 2));
+  s.q.setAttribute("opacity", ease((t - 0.9) / 0.5)); s.q.setAttribute("transform", `rotate(${Math.sin(t * 2) * 6} 700 820)`);
+  s.z.forEach((z, i) => { const p = ((t * 0.5 + i / 3) % 1); z.setAttribute("opacity", Math.sin(p * Math.PI)); z.setAttribute("transform", `translate(${p * 40} ${-p * 80})`); });
+  show(s.sub, t, 2.2);
+});
+
+// helper: top-view head
+function head(g, cx, cy, r) {
+  el("circle", { cx, cy, r, fill: "#1e2257", stroke: "#8f95ff", "stroke-width": 5 }, g);
+  el("path", { d: `M${cx - 30} ${cy - r + 4} L${cx} ${cy - r - 45} L${cx + 30} ${cy - r + 4}`, fill: "#1e2257", stroke: "#8f95ff", "stroke-width": 5 }, g);
+  el("ellipse", { cx: cx - r - 8, cy, rx: 18, ry: 44, fill: "#1e2257", stroke: "#8f95ff", "stroke-width": 5 }, g);
+  el("ellipse", { cx: cx + r + 8, cy, rx: 18, ry: 44, fill: "#1e2257", stroke: "#8f95ff", "stroke-width": 5 }, g);
+}
+function wavePath(x0, y0, w, amp, ph, seed) {
+  let d = `M${x0} ${y0}`;
+  for (let x = 0; x <= w; x += 6) {
+    const v = Math.sin((x / 34) + ph) * 0.6 + Math.sin((x / 13) + ph * 1.7 + seed) * 0.3 + Math.sin(x / 7 + seed * 3 + ph * 2.3) * 0.15;
+    d += ` L${x0 + x} ${y0 + v * amp}`;
+  }
+  return d;
+}
+
+// 1 EEG
+scene(g => {
+  const s = {};
+  s.headG = grp(g); head(s.headG, 300, 900, 200);
+  s.dots = [];
+  for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, rr = i % 2 ? 150 : 90; s.dots.push(el("circle", { cx: 300 + Math.cos(a) * rr, cy: 900 + Math.sin(a) * rr, r: 12, fill: "#5ad1ff" }, s.headG)); }
+  s.waves = [0, 1, 2, 3].map(i => el("path", { d: "", fill: "none", stroke: ["#5ad1ff", "#9b8cff", "#ffb86b", "#7ef0c6"][i], "stroke-width": 5, "stroke-linecap": "round" }, g));
+  s.lab = el("text", { x: 540, y: 1300, "text-anchor": "middle", "font-size": 46, fill: "#ffffff" }, g, "Tiny electrical signals → wavy lines");
+  s.lab2 = el("text", { x: 540, y: 1370, "text-anchor": "middle", "font-size": 36, fill: "#9aa0d6" }, g, "measured 100 times per second");
+  return s;
+}, (s, t) => {
+  show(s.headG, t, 0.1, 0.6);
+  s.dots.forEach((d, i) => d.setAttribute("opacity", ease((t - 0.6 - i * 0.04) / 0.3) * (0.6 + 0.4 * Math.sin(t * 6 + i))));
+  s.waves.forEach((w, i) => { const p = ease((t - 1.6 - i * 0.3) / 0.8); w.setAttribute("d", wavePath(560, 740 + i * 110, 440 * p + 1, 38, t * 3 + i, i)); w.setAttribute("opacity", p); });
+  show(s.lab, t, 3.2); show(s.lab2, t, 4.0);
+});
+
+// 2 snapshot grid
+scene(g => {
+  const s = {};
+  s.headG = grp(g); head(s.headG, 270, 820, 170);
+  s.back = [];
+  for (let i = 0; i < 17; i++) { const a = Math.PI * (0.18 + 0.64 * (i / 16)), rr = 80 + (i % 3) * 34; s.back.push(el("circle", { cx: 270 + Math.cos(a) * rr, cy: 820 + Math.sin(a) * rr, r: 11, fill: "#ffb86b" }, s.headG)); }
+  s.backLab = el("text", { x: 270, y: 1080, "text-anchor": "middle", "font-size": 34, fill: "#ffb86b" }, g, "17 sensors at the back");
+  s.cells = []; const gx = 560, gy = 640;
+  for (let r = 0; r < 17; r++) for (let c = 0; c < 20; c++) s.cells.push(el("rect", { x: gx + c * 21, y: gy + r * 21, width: 18, height: 18, rx: 3, fill: `hsl(${200 + ((r * 7 + c * 13) % 60)},80%,${40 + ((r * c) % 30)}%)` }, g));
+  s.gl = el("text", { x: 770, y: 1050, "text-anchor": "middle", "font-size": 32, fill: "#cfd3ff" }, g, "17 sensors × 100 time points");
+  s.big = el("text", { x: 540, y: 1260, "text-anchor": "middle", "font-size": 54, "font-weight": "bold", fill: "#ffffff" }, g, "= one 1-second snapshot");
+  s.nb = el("text", { x: 540, y: 1340, "text-anchor": "middle", "font-size": 36, fill: "#9aa0d6" }, g, "1,700 numbers");
+  return s;
+}, (s, t) => {
+  show(s.headG, t, 0.1); s.back.forEach((d, i) => d.setAttribute("opacity", ease((t - 0.8 - i * 0.07) / 0.3)));
+  show(s.backLab, t, 2.0);
+  s.cells.forEach((c, i) => { const r = Math.floor(i / 20), col = i % 20; c.setAttribute("opacity", ease((t - 3.2 - col * 0.06 - r * 0.02) / 0.4)); });
+  show(s.gl, t, 4.8); show(s.big, t, 5.6, 0.6); show(s.nb, t, 6.4);
+});
+
+// helper: card
+function card(g, x, y, w, h, fill, label, icon) {
+  const c = grp(g, `translate(${x} ${y})`);
+  el("rect", { x: -w / 2, y: -h / 2, width: w, height: h, rx: 18, fill, stroke: "#ffffff", "stroke-opacity": 0.25, "stroke-width": 2 }, c);
+  if (icon) icon(c);
+  if (label) el("text", { x: 0, y: icon ? h / 2 - 16 : 12, "text-anchor": "middle", "font-size": icon ? 24 : 32, fill: "#ffffff" }, c, label);
+  return c;
+}
+const ICON = {
+  dog: c => { el("circle", { cx: 0, cy: -14, r: 30, fill: "#d9a066" }, c); el("ellipse", { cx: -28, cy: -30, rx: 12, ry: 22, fill: "#8a5a2b" }, c); el("ellipse", { cx: 28, cy: -30, rx: 12, ry: 22, fill: "#8a5a2b" }, c); el("circle", { cx: 0, cy: -4, r: 6, fill: "#222" }, c); },
+  car: c => { el("rect", { x: -44, y: -26, width: 88, height: 30, rx: 10, fill: "#ec4647" }, c); el("rect", { x: -24, y: -46, width: 48, height: 24, rx: 8, fill: "#ec4647" }, c); el("circle", { cx: -24, cy: 6, r: 11, fill: "#222" }, c); el("circle", { cx: 24, cy: 6, r: 11, fill: "#222" }, c); },
+  bird: c => { el("ellipse", { cx: 0, cy: -10, rx: 34, ry: 26, fill: "#222" }, c); el("path", { d: "M20 -18 L66 -10 L20 0 Z", fill: "#ffb000" }, c); el("circle", { cx: 12, cy: -18, r: 5, fill: "#fff" }, c); },
+  cake: c => { el("rect", { x: -36, y: -30, width: 72, height: 44, rx: 6, fill: "#ee7fac" }, c); el("rect", { x: -36, y: -30, width: 72, height: 12, rx: 6, fill: "#fff" }, c); el("rect", { x: -3, y: -52, width: 6, height: 22, fill: "#ffd54a" }, c); }
+};
+
+// 3 CLIP map
+scene(g => {
+  const s = {};
+  s.map = grp(g);
+  el("rect", { x: 110, y: 470, width: 860, height: 860, rx: 40, fill: "#ffffff", "fill-opacity": 0.04, stroke: "#5ad1ff", "stroke-opacity": 0.35, "stroke-width": 3 }, s.map);
+  for (let i = 1; i < 6; i++) { el("line", { x1: 110 + i * 143, y1: 470, x2: 110 + i * 143, y2: 1330, stroke: "#5ad1ff", "stroke-opacity": 0.08 }, s.map); el("line", { x1: 110, y1: 470 + i * 143, x2: 970, y2: 470 + i * 143, stroke: "#5ad1ff", "stroke-opacity": 0.08 }, s.map); }
+  s.items = [
+    { c: card(g, 0, 0, 150, 130, "#2a3170", "photo", ICON.dog), to: [300, 640] },
+    { c: card(g, 0, 0, 200, 70, "#3b2a70", '"a dog"'), to: [330, 800] },
+    { c: card(g, 0, 0, 150, 130, "#2a3170", "photo", ICON.car), to: [770, 1130] },
+    { c: card(g, 0, 0, 200, 70, "#3b2a70", '"a car"'), to: [740, 970] },
+    { c: card(g, 0, 0, 150, 130, "#2a3170", "photo", ICON.cake), to: [780, 620] },
+    { c: card(g, 0, 0, 200, 70, "#3b2a70", '"a cake"'), to: [760, 770] }];
+  s.rings = [[315, 720], [755, 1050], [770, 695]].map(([x, y]) => el("circle", { cx: x, cy: y, r: 170, fill: "none", stroke: "#7ef0c6", "stroke-width": 4, "stroke-dasharray": "14 12" }, g));
+  s.lab = el("text", { x: 540, y: 1430, "text-anchor": "middle", "font-size": 42, fill: "#ffffff" }, g, "Same meaning → close together");
+  s.lab2 = el("text", { x: 540, y: 1495, "text-anchor": "middle", "font-size": 34, fill: "#9aa0d6" }, g, "every picture & sentence = 768 numbers");
+  return s;
+}, (s, t) => {
+  show(s.map, t, 0.1, 0.6);
+  s.items.forEach((it, i) => { const p = back((t - 0.8 - i * 0.45) / 0.7); const x = 540 + (it.to[0] - 540) * p, y = 1700 + (it.to[1] - 1700) * p;
+    it.c.setAttribute("transform", `translate(${x} ${y}) scale(${0.5 + 0.5 * clamp(p)})`); it.c.setAttribute("opacity", clamp(p * 1.5)); });
+  s.rings.forEach((r, i) => { const p = ease((t - 4.4 - i * 0.3) / 0.6); r.setAttribute("opacity", p); r.setAttribute("stroke-dashoffset", -t * 30); });
+  show(s.lab, t, 5.4); show(s.lab2, t, 6.3);
+});
+
+// 4 training
+scene(g => {
+  const s = {};
+  s.wave = el("path", { d: "", fill: "none", stroke: "#5ad1ff", "stroke-width": 5 }, g);
+  s.wl = el("text", { x: 190, y: 760, "text-anchor": "middle", "font-size": 30, fill: "#9aa0d6" }, g, "brainwaves");
+  s.box = grp(g); el("rect", { x: 390, y: 700, width: 300, height: 300, rx: 30, fill: "#20245e", stroke: "#9b8cff", "stroke-width": 4 }, s.box);
+  s.nodes = [];
+  for (let l = 0; l < 3; l++) for (let k = 0; k < 4; k++) s.nodes.push(el("circle", { cx: 450 + l * 90, cy: 760 + k * 60, r: 14, fill: "#9b8cff" }, s.box));
+  el("text", { x: 540, y: 1040, "text-anchor": "middle", "font-size": 32, fill: "#cfd3ff" }, s.box, "decoder");
+  s.arrow1 = el("path", { d: "M300 850 L380 850", stroke: "#ffffff", "stroke-width": 5, "marker-end": "" }, g);
+  s.arrow2 = el("path", { d: "M700 850 L780 850", stroke: "#ffffff", "stroke-width": 5 }, g);
+  s.mapc = el("circle", { cx: 900, cy: 850, r: 110, fill: "#ffffff", "fill-opacity": 0.05, stroke: "#5ad1ff", "stroke-width": 3 }, g);
+  s.target = card(g, 930, 810, 110, 100, "#2a3170", "", ICON.bird);
+  s.dot = el("circle", { cx: 860, cy: 900, r: 14, fill: "#ffb86b" }, g);
+  s.c1 = el("text", { x: 540, y: 1250, "text-anchor": "middle", "font-size": 80, "font-weight": "bold", fill: "#ffffff" }, g, "");
+  s.c1l = el("text", { x: 540, y: 1320, "text-anchor": "middle", "font-size": 36, fill: "#9aa0d6" }, g, "pictures viewed by 10 awake people");
+  return s;
+}, (s, t) => {
+  s.wave.setAttribute("d", wavePath(80, 850, 220, 40, t * 4, 1)); s.wave.setAttribute("opacity", ease(t / 0.5)); show(s.wl, t, 0.3);
+  show(s.box, t, 0.8); s.nodes.forEach((n, i) => n.setAttribute("opacity", 0.35 + 0.65 * Math.max(0, Math.sin(t * 5 - (i % 4) - Math.floor(i / 4) * 1.2))));
+  s.arrow1.setAttribute("opacity", ease((t - 1.4) / 0.4)); s.arrow2.setAttribute("opacity", ease((t - 2.0) / 0.4));
+  s.mapc.setAttribute("opacity", ease((t - 2.2) / 0.5)); s.target.setAttribute("opacity", ease((t - 2.4) / 0.5));
+  const p = ease((t - 3.0) / 3.5), wob = (1 - p) * 70 * Math.sin(t * 3);
+  s.dot.setAttribute("cx", 830 + 70 * p + wob * 0.5); s.dot.setAttribute("cy", 930 - 80 * p + wob * 0.4); s.dot.setAttribute("opacity", ease((t - 2.8) / 0.3));
+  s.c1.textContent = Math.round(16500 * ease((t - 3.2) / 3)).toLocaleString("en-US"); s.c1.setAttribute("opacity", ease((t - 3.2) / 0.4)); show(s.c1l, t, 3.6);
+});
+
+// 5 dreams
+scene(g => {
+  const s = {};
+  s.bed = grp(g);
+  el("rect", { x: 170, y: 930, width: 560, height: 110, rx: 24, fill: "#2c2f6e" }, s.bed);
+  el("rect", { x: 170, y: 860, width: 70, height: 230, rx: 16, fill: "#3a3f8a" }, s.bed);
+  el("rect", { x: 250, y: 885, width: 150, height: 60, rx: 28, fill: "#eef0ff" }, s.bed);
+  el("circle", { cx: 330, cy: 875, r: 48, fill: "#f0c9a0" }, s.bed);
+  el("path", { d: "M300 878 q12 10 24 0 M338 878 q12 10 24 0", stroke: "#333", "stroke-width": 4, fill: "none" }, s.bed);
+  el("rect", { x: 380, y: 900, width: 350, height: 70, rx: 30, fill: "#5b62c9" }, s.bed);
+  for (let i = 0; i < 5; i++) el("circle", { cx: 300 + i * 18, cy: 830 + (i % 2) * 6, r: 6, fill: "#5ad1ff" }, s.bed);
+  s.z = [0, 1, 2].map(i => el("text", { x: 420, y: 800, "font-size": 44 + i * 12, fill: "#9b8cff", "font-weight": "bold" }, g, "Z"));
+  s.bub = grp(g);
+  el("path", { d: "M520 560 h420 a30 30 0 0 1 30 30 v150 a30 30 0 0 1 -30 30 h-330 l-60 50 l10 -50 h-40 a30 30 0 0 1 -30 -30 v-150 a30 30 0 0 1 30 -30 z", fill: "#ffffff" }, s.bub);
+  el("text", { x: 740, y: 640, "text-anchor": "middle", "font-size": 30, fill: "#1a1446" }, s.bub, "“I was trying to find");
+  el("text", { x: 740, y: 685, "text-anchor": "middle", "font-size": 30, fill: "#1a1446" }, s.bub, "the right room in a maze...”");
+  s.st1 = el("text", { x: 330, y: 1260, "text-anchor": "middle", "font-size": 96, "font-weight": "bold", fill: "#ffb86b" }, g, "155");
+  s.st1l = el("text", { x: 330, y: 1320, "text-anchor": "middle", "font-size": 34, fill: "#cfd3ff" }, g, "dreams");
+  s.st2 = el("text", { x: 750, y: 1260, "text-anchor": "middle", "font-size": 96, "font-weight": "bold", fill: "#5ad1ff" }, g, "27");
+  s.st2l = el("text", { x: 750, y: 1320, "text-anchor": "middle", "font-size": 34, fill: "#cfd3ff" }, g, "people");
+  s.src = el("text", { x: 540, y: 1430, "text-anchor": "middle", "font-size": 28, fill: "#7d83b8" }, g, "Zhang & Wamsley 2019 · DREAM database");
+  return s;
+}, (s, t) => {
+  show(s.bed, t, 0.1);
+  s.z.forEach((z, i) => { const p = ((t * 0.45 + i / 3) % 1); z.setAttribute("opacity", t < 3.4 ? Math.sin(p * Math.PI) : 0); z.setAttribute("transform", `translate(${p * 60} ${-p * 120})`); });
+  const pb = back((t - 3.4) / 0.6); s.bub.setAttribute("opacity", clamp(pb)); s.bub.setAttribute("transform", `translate(${520 * (1 - pb)} ${560 * (1 - pb) + 0}) scale(${clamp(pb, 0.01, 1.2)})`);
+  s.bub.setAttribute("transform", `translate(${(1 - clamp(pb)) * 300} ${(1 - clamp(pb)) * 300}) scale(${0.4 + 0.6 * clamp(pb)})`);
+  show(s.st1, t, 5.6); show(s.st1l, t, 5.8); show(s.st2, t, 6.4); show(s.st2l, t, 6.6); show(s.src, t, 7.2);
+});
+
+// 6 the test
+scene(g => {
+  const s = {};
+  s.dream = card(g, 230, 860, 260, 180, "#3b2a70", "", c => { el("text", { x: 0, y: -10, "text-anchor": "middle", "font-size": 34, fill: "#fff" }, c, "Dream #12"); el("path", { d: wavePath(-100, 40, 200, 18, 0, 2), stroke: "#5ad1ff", "stroke-width": 4, fill: "none" }, c); });
+  s.reps = []; s.lines = [];
+  const labels = ["report #3", "report #12  (own)", "report #47", "report #88", "report #120"];
+  for (let i = 0; i < 5; i++) {
+    const y = 620 + i * 120, own = i === 1;
+    s.lines.push(el("line", { x1: 360, y1: 860, x2: 600, y2: y, stroke: own ? "#7ef0c6" : "#ffffff", "stroke-opacity": own ? 0.9 : 0.25, "stroke-width": own ? 5 : 3 }, g));
+    s.reps.push(card(g, 790, y, 360, 90, own ? "#1d5a4c" : "#262a5e", labels[i]));
+  }
+  s.gauge = grp(g);
+  el("rect", { x: 150, y: 1300, width: 780, height: 26, rx: 13, fill: "#ffffff", "fill-opacity": 0.12 }, s.gauge);
+  el("rect", { x: 535, y: 1280, width: 10, height: 66, fill: "#ffb86b" }, s.gauge);
+  el("text", { x: 150, y: 1390, "font-size": 30, fill: "#9aa0d6" }, s.gauge, "0");
+  el("text", { x: 930, y: 1390, "text-anchor": "end", "font-size": 30, fill: "#9aa0d6" }, s.gauge, "1");
+  el("text", { x: 540, y: 1260, "text-anchor": "middle", "font-size": 34, fill: "#ffb86b" }, s.gauge, "0.5 = pure guessing");
+  return s;
+}, (s, t) => {
+  show(s.dream, t, 0.1);
+  s.lines.forEach((l, i) => l.setAttribute("opacity", ease((t - 1.0 - i * 0.2) / 0.4)));
+  s.reps.forEach((r, i) => r.setAttribute("opacity", ease((t - 1.0 - i * 0.2) / 0.4)));
+  show(s.gauge, t, 6.0);
+});
+
+// 7 result
+scene(g => {
+  const s = {};
+  s.arc = el("path", { d: "M190 1080 A350 350 0 0 1 890 1080", fill: "none", stroke: "#ffffff", "stroke-opacity": 0.15, "stroke-width": 40, "stroke-linecap": "round" }, g);
+  s.mid = el("line", { x1: 540, y1: 700, x2: 540, y2: 760, stroke: "#ffb86b", "stroke-width": 8 }, g);
+  s.needle = el("line", { x1: 540, y1: 1080, x2: 540, y2: 780, stroke: "#5ad1ff", "stroke-width": 10, "stroke-linecap": "round" }, g);
+  s.hub = el("circle", { cx: 540, cy: 1080, r: 22, fill: "#5ad1ff" }, g);
+  s.val = el("text", { x: 540, y: 1250, "text-anchor": "middle", "font-size": 120, "font-weight": "bold", fill: "#ffffff" }, g, "");
+  s.rand = el("text", { x: 540, y: 1340, "text-anchor": "middle", "font-size": 52, fill: "#ffb86b" }, g, "= random");
+  s.stamp = grp(g, "rotate(-8 830 560)");
+  el("rect", { x: 680, y: 510, width: 300, height: 100, rx: 14, fill: "none", stroke: "#7ef0c6", "stroke-width": 5 }, s.stamp);
+  el("text", { x: 830, y: 555, "text-anchor": "middle", "font-size": 28, fill: "#7ef0c6", "font-weight": "bold" }, s.stamp, "RULES FIXED");
+  el("text", { x: 830, y: 592, "text-anchor": "middle", "font-size": 28, fill: "#7ef0c6", "font-weight": "bold" }, s.stamp, "BEFORE LOOKING");
+  return s;
+}, (s, t) => {
+  show(s.stamp, t, 0.2, 0.4, -20);
+  const p = ease((t - 1.6) / 1.6), v = 0.5 + (Math.sin(t * 7) * 0.25) * (1 - p) * (t > 1.6 ? 1 : 0) + (0.496 - 0.5) * p;
+  const ang = (v - 0.5) * 180;
+  s.needle.setAttribute("transform", `rotate(${ang} 540 1080)`);
+  s.val.textContent = t > 1.6 ? v.toFixed(3) : ""; show(s.rand, t, 3.4, 0.5);
+});
+
+// 8 stuck
+scene(g => {
+  const s = { cards: [] };
+  for (let i = 0; i < 12; i++) { const x = 230 + (i % 3) * 310, y = 560 + Math.floor(i / 3) * 190;
+    s.cards.push(card(g, x, y, 280, 150, "#262a5e", "", c => { el("text", { x: 0, y: -26, "text-anchor": "middle", "font-size": 26, fill: "#9aa0d6" }, c, `dream ${i * 13 + 4}`); el("text", { x: 0, y: 28, "text-anchor": "middle", "font-size": 30, fill: "#ffb86b", "font-weight": "bold" }, c, i % 4 === 3 ? "toucan" : "knitting needle"); })); }
+  s.big = el("text", { x: 540, y: 1400, "text-anchor": "middle", "font-size": 50, "font-weight": "bold", fill: "#ffffff" }, g, "50% of dreams → “knitting needle”");
+  return s;
+}, (s, t) => { s.cards.forEach((c, i) => { const p = back((t - 0.3 - i * 0.18) / 0.5); c.setAttribute("opacity", clamp(p)); c.setAttribute("transform", c.dataset.tf + ` scale(${0.6 + 0.4 * p})`); }); show(s.big, t, 3.0); });
+
+// helper: bars
+function barPair(g, x, label, a, b, la, lb, maxv, h) {
+  const s = {};
+  el("text", { x: x + 150, y: 560, "text-anchor": "middle", "font-size": 34, fill: "#cfd3ff" }, g, label);
+  s.a = el("rect", { x: x + 20, y: 0, width: 110, height: 0, rx: 10, fill: "url(#barA)" }, g);
+  s.b = el("rect", { x: x + 170, y: 0, width: 110, height: 0, rx: 10, fill: "url(#barB)" }, g);
+  s.ta = el("text", { x: x + 75, y: 0, "text-anchor": "middle", "font-size": 40, "font-weight": "bold", fill: "#ffffff" }, g, la);
+  s.tb = el("text", { x: x + 225, y: 0, "text-anchor": "middle", "font-size": 40, "font-weight": "bold", fill: "#ffffff" }, g, lb);
+  el("text", { x: x + 75, y: 1200, "text-anchor": "middle", "font-size": 28, fill: "#9aa0d6" }, g, "before");
+  el("text", { x: x + 225, y: 1200, "text-anchor": "middle", "font-size": 28, fill: "#9aa0d6" }, g, "after");
+  el("line", { x1: x, y1: 1160, x2: x + 300, y2: 1160, stroke: "#ffffff", "stroke-opacity": 0.3, "stroke-width": 2 }, g);
+  s.set = (pa, pb) => { const ha = h * a / maxv * pa, hb = h * b / maxv * pb;
+    s.a.setAttribute("y", 1160 - ha); s.a.setAttribute("height", ha); s.b.setAttribute("y", 1160 - hb); s.b.setAttribute("height", hb);
+    s.ta.setAttribute("y", 1140 - ha); s.tb.setAttribute("y", 1140 - hb); s.ta.setAttribute("opacity", pa); s.tb.setAttribute("opacity", pb); };
+  return s;
+}
+// 9 fixes
+scene(g => {
+  const s = {};
+  s.p1 = barPair(g, 110, "different answers (dreams)", 3, 130, "3", "130", 130, 500);
+  s.p2 = barPair(g, 670, "awake signal above chance", 0.046, 0.128, "0.046", "0.128", 0.128, 500);
+  s.x = el("text", { x: 820, y: 1300, "text-anchor": "middle", "font-size": 56, "font-weight": "bold", fill: "#ffb86b" }, g, "× 2.8 stronger");
+  s.f = el("text", { x: 260, y: 1300, "text-anchor": "middle", "font-size": 44, "font-weight": "bold", fill: "#7ef0c6" }, g, "unstuck!");
+  return s;
+}, (s, t) => { s.p1.set(ease((t - 0.3) / 0.6), ease((t - 1.6) / 1.0)); s.p2.set(ease((t - 3.4) / 0.6), ease((t - 4.4) / 1.0)); show(s.f, t, 2.4); show(s.x, t, 5.4); });
+
+// 10 still no
+scene(g => {
+  const s = {};
+  el("line", { x1: 120, y1: 1000, x2: 960, y2: 1000, stroke: "#ffffff", "stroke-width": 3 }, g);
+  el("text", { x: 120, y: 985, "text-anchor": "start", "font-size": 28, fill: "#9aa0d6" }, g, "random (0.5)");
+  s.aw = el("rect", { x: 230, y: 1000, width: 200, height: 0, rx: 12, fill: "url(#barB)" }, g);
+  s.dr = el("rect", { x: 650, y: 1000, width: 200, height: 0, rx: 12, fill: "url(#barB)" }, g);
+  s.awl = el("text", { x: 330, y: 1060, "text-anchor": "middle", "font-size": 36, fill: "#cfd3ff" }, g, "awake");
+  s.drl = el("text", { x: 750, y: 1060, "text-anchor": "middle", "font-size": 36, fill: "#cfd3ff" }, g, "dreams");
+  s.awv = el("text", { x: 330, y: 0, "text-anchor": "middle", "font-size": 46, "font-weight": "bold", fill: "#ffffff" }, g, "0.628");
+  s.drv = el("text", { x: 750, y: 960, "text-anchor": "middle", "font-size": 46, "font-weight": "bold", fill: "#ffffff" }, g, "≈ 0.47");
+  s.big = el("text", { x: 540, y: 1260, "text-anchor": "middle", "font-size": 58, "font-weight": "bold", fill: "#ffffff" }, g, "< 10% carries over");
+  s.big2 = el("text", { x: 540, y: 1330, "text-anchor": "middle", "font-size": 34, fill: "#9aa0d6" }, g, "same decoder · same test · 155 dreams");
+  return s;
+}, (s, t) => {
+  const ha = 380 * ease((t - 0.3) / 0.8); s.aw.setAttribute("y", 1000 - ha); s.aw.setAttribute("height", ha); s.awv.setAttribute("y", 980 - ha); s.awv.setAttribute("opacity", ease((t - 0.8) / 0.4));
+  const hd = 12 * ease((t - 1.6) / 0.6); s.dr.setAttribute("y", 1000 - hd); s.dr.setAttribute("height", hd); s.drv.setAttribute("opacity", ease((t - 2.0) / 0.4));
+  show(s.awl, t, 0.3); show(s.drl, t, 1.4); show(s.big, t, 4.2); show(s.big2, t, 5.0);
+});
+
+// 11 why
+scene(g => {
+  const s = { tiles: [] };
+  const T = [["Seeing ≠ dreaming", "no picture “flash” in dreams", "#5ad1ff"], ["Sleep waves differ", "slow, big waves", "#9b8cff"], ["EEG is blurry", "17 sensors, through the skull", "#ffb86b"], ["Reports are imperfect", "people forget, tell stories", "#7ef0c6"]];
+  T.forEach(([a, b, col], i) => { const x = 290 + (i % 2) * 500, y = 700 + Math.floor(i / 2) * 380;
+    const c = grp(g, `translate(${x} ${y})`);
+    el("rect", { x: -220, y: -150, width: 440, height: 300, rx: 30, fill: "#1c2058", stroke: col, "stroke-width": 4 }, c);
+    el("circle", { cx: 0, cy: -60, r: 46, fill: col, "fill-opacity": 0.25, stroke: col, "stroke-width": 4 }, c);
+    el("text", { x: 0, y: -44, "text-anchor": "middle", "font-size": 48, "font-weight": "bold", fill: col }, c, String(i + 1));
+    el("text", { x: 0, y: 40, "text-anchor": "middle", "font-size": 31, "font-weight": "bold", fill: "#ffffff" }, c, a);
+    el("text", { x: 0, y: 90, "text-anchor": "middle", "font-size": 27, fill: "#9aa0d6" }, c, b);
+    s.tiles.push(c); });
+  return s;
+}, (s, t) => { s.tiles.forEach((c, i) => show(c, t, 0.6 + i * 1.4, 0.6, 40)); });
+
+// 12 close
+scene(g => {
+  const s = {};
+  s.halo = el("circle", { cx: 540, cy: 800, r: 300, fill: "url(#glowC)" }, g);
+  s.no = el("text", { x: 540, y: 860, "text-anchor": "middle", "font-size": 200, "font-weight": "bold", fill: "#ffffff" }, g, "NO");
+  s.l1 = el("text", { x: 540, y: 1010, "text-anchor": "middle", "font-size": 52, fill: "#7ef0c6", "font-weight": "bold" }, g, "is still useful science");
+  s.l2 = el("text", { x: 540, y: 1190, "text-anchor": "middle", "font-size": 34, fill: "#cfd3ff" }, g, "Open code · models · results");
+  s.l3 = el("text", { x: 540, y: 1260, "text-anchor": "middle", "font-size": 32, fill: "#5ad1ff" }, g, "github.com/ibrahimgulbutt/dream-decoding-eeg");
+  return s;
+}, (s, t) => { s.halo.setAttribute("opacity", 0.5 + 0.5 * Math.sin(t * 2)); const p = back((t - 0.2) / 0.7); s.no.setAttribute("opacity", clamp(p)); s.no.setAttribute("transform", `translate(540 800) scale(${0.5 + 0.5 * p}) translate(-540 -800)`);
+  show(s.l1, t, 1.2); show(s.l2, t, 2.6); show(s.l3, t, 3.2); });
+
+// ---------------- captions ----------------
+function wrap(text, n) { const w = text.split(" "), out = []; let cur = "";
+  for (const x of w) { if ((cur + " " + x).trim().length > n) { out.push(cur.trim()); cur = x; } else cur += " " + x; } if (cur.trim()) out.push(cur.trim()); return out; }
+function caption(i, lt) {
+  const cap = $("capText"); while (cap.firstChild) cap.removeChild(cap.firstChild);
+  if (i < 0 || i >= LINES.length) return;
+  const rows = wrap(LINES[i], 40), total = LINES[i].length, spoken = clamp(lt / DURS[i]) * total;
+  let seen = 0;
+  rows.forEach((r, k) => {
+    const ts = document.createElementNS(NS, "tspan"); ts.setAttribute("x", 540); ts.setAttribute("dy", k ? 52 : 0);
+    r.split(" ").forEach((w, j) => { const sp = document.createElementNS(NS, "tspan"); sp.textContent = (j ? " " : "") + w;
+      seen += w.length + 1; sp.setAttribute("fill", seen <= spoken + 2 ? "#ffffff" : "#6b70a8"); ts.appendChild(sp); });
+    cap.appendChild(ts);
+  });
+  cap.setAttribute("y", 1735 - (rows.length - 1) * 26);
+}
+
+// ---------------- seek ----------------
+function seek(t) {
+  STARS.forEach((c, i) => c.setAttribute("opacity", 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 1.3 + +c.dataset.ph))));
+  let i = CUES.findIndex((c, k) => t >= c && t < CUES[k + 1]); if (t >= CUES[CUES.length - 1]) i = LINES.length - 1; if (t < CUES[0]) i = 0;
+  const lt = t - CUES[i];
+  SC.forEach((s, k) => {
+    if (k !== i) { s.g.setAttribute("opacity", 0); return; }
+    const fin = ease(lt / 0.4), fout = i < SC.length - 1 ? 1 - ease((lt - (CUES[i + 1] - CUES[i]) + 0.35) / 0.35) : 1;
+    s.g.setAttribute("opacity", Math.min(fin, fout)); s.update(s.st, lt);
+  });
+  const tt = $("titleText"); tt.textContent = TITLES[i];
+  const tp = ease(lt / 0.5); tt.setAttribute("opacity", tp); tt.setAttribute("transform", `translate(0 ${(1 - tp) * 20})`);
+  $("prog").setAttribute("width", 900 * clamp(t / DUR));
+  caption(t >= CUES[0] ? i : -1, lt);
+}
+seek(0);
+</script>
+</body></html>
