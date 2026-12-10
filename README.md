@@ -67,7 +67,18 @@ A null here means *this family of decoders, as built, doesn't transfer*. It does
 
 ## Citation
 
-Preprint coming soon. Until then, please cite this repository.
+Preprint coming soon. Until then:
+
+```bibtex
+@misc{butt2026dreamdecoding,
+  author = {Butt, Ibrahim Gul},
+  title  = {Awake EEG-to-CLIP decoders do not transfer to dream reports: a pre-registered, well-powered null result},
+  year   = {2026},
+  howpublished = {\url{https://github.com/ibrahimgulbutt/dream-decoding-eeg}}
+}
+```
+
+**Author:** Ibrahim Gul Butt (independent researcher) · ibrahimgulbutt242@gmail.com
 
 ## License
 
