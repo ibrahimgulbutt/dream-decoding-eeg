@@ -2,7 +2,7 @@
 
 > **One-line goal:** find out whether an AI trained on *awake* brain signals (EEG) can read anything about what people *dream*.
 
-Started: 2026-12-09 · Status: **Positive control done: decoder works weakly on single awake trials, collapses on sleep. Stronger decoder works awake (single-trial text 0.628) but still shows NO transfer to dreams (Step 3b v3). Confound check done (dip not reliable). Writing up: draft in `paper/paper.md`** · Compute: Kaggle GPU (T4) · Local disk is nearly full, so heavy data stays on Kaggle.
+Started: 2026-12-09 · Status: **Done: null result. Public repo https://github.com/ibrahimgulbutt/dream-decoding-eeg (2026-12-10). Paper LaTeX in `paper/main.tex` (needs author name, then Overleaf → arXiv)** · Compute: Kaggle GPU (T4) · Local disk is nearly full, so heavy data stays on Kaggle.
 
 ---
 
