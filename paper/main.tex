@@ -13,7 +13,7 @@
 \captionsetup{font=small,labelfont=bf}
 
 \title{Awake EEG-to-CLIP decoders do not transfer to dream reports:\\
-a pre-registered, well-powered null result}
+a well-powered null result with a pre-specified primary analysis}
 \author{Ibrahim Gul Butt\\\small Independent researcher\\\small\texttt{ibrahimgulbutt242@gmail.com}}
 \date{December 2026}
 
@@ -21,13 +21,13 @@ a pre-registered, well-powered null result}
 \maketitle
 
 \begin{abstract}
-Decoders trained on awake EEG can map brain activity into the joint image--text embedding space of CLIP, which invites applying them to sleep to read out dream content. We tested this directly and with no training on sleep data. EEG-to-CLIP decoders were trained on THINGS-EEG2 (10 participants, 16{,}540 training images, 17 posterior channels) and applied to the final 30\,s of EEG before 155 awakenings from 27 participants in the Zhang \& Wamsley (2019) dream dataset. For each awakening we asked whether the decoded vector was closer to the CLIP text embedding of that awakening's own dream report than to other reports. The primary analysis, fixed before any dream data were analysed, was null (own-report percentile 0.496, chance 0.5; within-participant 0.501, $p=0.45$). A diagnosis showed the original decoder collapsed on sleep EEG, assigning nearly the same top concepts to every dream, whereas single-trial awake decoding in unseen people did not collapse. Removing embedding hubs repaired the collapse (3 $\rightarrow$ $\sim$130 distinct decoded concepts). A stronger decoder, trained on single trials with an added text objective, raised the awake single-trial unseen-person text-matching effect from $+0.046$ to $+0.128$ above chance. Neither decoder showed dream transfer in any of 16 exploratory variants. The pre-specified hub-corrected estimate for the stronger decoder was $-0.031$ (95\% CI $-0.076$ to $+0.014$), which excludes transfer larger than about 10\% of its awake effect. A small below-chance tendency was not reliable and was partly explained by awakening-protocol and participant structure. Confound-controlled analyses revealed no hidden positive effect. Wake-trained EEG decoders should not be assumed to read dreams. Code, trained decoders and per-dream outputs are released.
+Decoders trained on awake EEG can map brain activity into the joint image--text embedding space of CLIP, which invites applying them to sleep to read out dream content. We tested this directly and with no training on sleep data. EEG-to-CLIP decoders were trained on THINGS-EEG2 (10 participants, 16{,}540 training images, 17 posterior channels) and applied to the final 30\,s of EEG before 155 awakenings from 27 participants in the Zhang \& Wamsley (2019) dream dataset. For each awakening we asked whether the decoded vector was closer to the CLIP text embedding of that awakening's own dream report than to other reports. The primary analysis, fixed before any dream data were analysed, was null (own-report percentile 0.496, chance 0.5; within-participant 0.501, $p=0.45$). A diagnosis showed the original decoder collapsed on sleep EEG, assigning nearly the same top concepts to every dream, whereas single-trial awake decoding in unseen people did not collapse. Removing embedding hubs repaired the collapse (3 $\rightarrow$ $\sim$130 distinct decoded concepts). A stronger decoder, trained on single trials with an added text objective, raised the awake single-trial unseen-person text-matching effect from $+0.046$ to $+0.128$ above chance. Neither decoder showed dream transfer in any of 16 exploratory variants. The hub-corrected (exploratory) estimate for the stronger decoder was $-0.031$ (95\% CI $-0.076$ to $+0.014$), which excludes transfer larger than about 10\% of its awake effect. A small below-chance tendency was not reliable and was partly explained by awakening-protocol and participant structure. Confound-controlled analyses revealed no hidden positive effect. Wake-trained EEG decoders should not be assumed to read dreams. Code, trained decoders and per-dream outputs are released.
 \end{abstract}
 
 \section{Introduction}
 Dreaming is thought to reuse perceptual machinery. If visual dream imagery recruits the same cortical representations as seeing, a decoder trained on awake perception could generalise to dreams. Horikawa et al.~\citep{horikawa2013} showed that fMRI patterns at sleep onset carry category information decodable with models trained on awake viewing. With EEG, SI-SD~\citep{sisd2023} decodes a small set of trained categories cued during sleep, after explicitly aligning awake and sleep representations. Its authors note that classifiers trained on awake data struggle on sleep data.
 
-Contrastive EEG-to-CLIP decoders such as NICE~\citep{song2024nice} and ATM~\citep{li2024atm} now give open-vocabulary, zero-shot decoding of viewed images from EEG. Because CLIP~\citep{radford2021clip} embeds images and text in one space, such a decoder could in principle be scored against the free-text dream reports that sleep studies collect. Existing attempts in this direction are either qualitative~\citep{fahim2024} or run in the encoding direction without a decoding accuracy (the open \texttt{dream-viewer} project). To our knowledge, no study has quantitatively tested whether awake-trained EEG-to-CLIP decoders carry information about natural, uncued dream content.
+Contrastive EEG-to-CLIP decoders such as NICE~\citep{song2024nice} and ATM~\citep{li2024atm} now give open-vocabulary, zero-shot decoding of viewed images from EEG. Because CLIP~\citep{radford2021clip} embeds images and text in one space, such a decoder could in principle be scored against the free-text dream reports that sleep studies collect. Existing attempts in this direction are either qualitative~\citep{fahim2024} or run in the encoding direction without a decoding accuracy (the open \texttt{dream-viewer} project\footnote{\url{https://github.com/yqiaorong/dream-viewer}}). To our knowledge, no study has quantitatively tested whether awake-trained EEG-to-CLIP decoders carry information about natural, uncued dream content.
 
 We report such a test with five components:
 \begin{enumerate}
@@ -90,14 +90,14 @@ Window embeddings were averaged per dream, and cosine similarity was computed to
 
 \section{Results}
 \subsection{Awake decoding in unseen people}
-\begin{table}[h]
+\begin{table}[t]
 \centering\small
-\begin{tabular}{llcccccc}
+\begin{tabular}{llccccc}
 \toprule
 Decoder & $k$ & Image pct & Text pct & Image top-5 & Text top-5 & Distinct top-1 \\
 \midrule
 A & 1  & 0.646 & 0.546 & 7.3\%  & 3.6\%  & 165.5 \\
-A & 80 & 0.779 & 0.593 & 16.1\% & --     & 26.5 \\
+A & 80 & 0.779 & 0.593 & 16.1\% & 4.3\%  & 26.5 \\
 B & 1  & \textbf{0.692} & \textbf{0.628} & \textbf{9.4\%} & \textbf{6.1\%} & 159.8 \\
 B & 80 & 0.818 & 0.727 & 18.4\% & 10.6\% & 44.3 \\
 \bottomrule
@@ -106,9 +106,9 @@ B & 80 & 0.818 & 0.727 & 18.4\% & 10.6\% & 44.3 \\
 \label{tab:awake}
 \end{table}
 
-Both decoders decode single awake trials from unseen people above chance (Table~\ref{tab:awake}). Decoder B nearly triples the single-trial text effect. Averaging trials raises accuracy but concentrates outputs on a few hub concepts: for decoder A, distinct top-1 concepts fell from 165.5 to 26.5 as $k$ rose from 1 to 80 (Fig.~\ref{fig:hubs}).
+For reference, on the standard benchmark (80-trial averages, 200-way top-1 against images) decoder A reached 9.6\% within participants and 3.6\% in unseen participants (chance 0.5\%); published decoders with larger models and more channels report higher values~\citep{song2024nice,li2024atm}. Both decoders decode single awake trials from unseen people above chance (Table~\ref{tab:awake}). Decoder B nearly triples the single-trial text effect. Averaging trials raises accuracy but concentrates outputs on a few hub concepts: for decoder A, distinct top-1 concepts fell from 165.5 to 26.5 as $k$ rose from 1 to 80 (Fig.~\ref{fig:hubs}).
 
-\begin{figure}[h]
+\begin{figure}[t]
 \centering
 \includegraphics[width=0.48\linewidth]{figures/fig2_averaging_hubs.png}\hfill
 \includegraphics[width=0.48\linewidth]{figures/fig3_dream_collapse.png}
@@ -120,11 +120,12 @@ Both decoders decode single awake trials from unseen people above chance (Table~
 For decoder A, the own-report percentile was \textbf{0.496} (global $p=0.92$), and within participants it was 0.501 ($p=0.45$). All 35 window, reference and stage variants were also null. Inspection revealed \emph{output collapse}: ``knitting needle'' was the top-1 concept for 50\% of dreams, and only 3 distinct top-1 concepts occurred across 155 dreams.
 
 \subsection{Collapse repair and the stronger decoder (exploratory)}
-\begin{table}[h]
+\begin{table}[t]
 \centering\small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lllcccc}
 \toprule
-Decoder & AdaBN & Scoring & Own-report pct & Within-participant & Distinct top-1 & Concept test \\
+Decoder & AdaBN & Scoring & Own-report & Within-part. & Distinct top-1 & Concept test \\
 \midrule
 A & off & mean     & 0.496 & 0.501 & 3   & 0.534 \\
 A & off & colz     & 0.459 & 0.460 & 131 & 0.455 \\
@@ -136,13 +137,13 @@ B & on  & colz     & 0.482 & 0.472 & 129 & 0.494 \\
 B & on  & win\_colz & 0.472 & 0.457 & 118 & 0.504 \\
 \bottomrule
 \end{tabular}
-\caption{Dream results, primary subset ($n=155$). Chance is 0.5 everywhere; the concept-test null mean is $\approx$0.495. No variant is above chance (all one-sided $p>0.4$ for the concept test, $p>0.78$ for own-report).}
+\caption{Dream results, primary subset ($n=155$). Chance is 0.5 for own-report and within-participant percentiles; the concept-test permutation null mean depends on the scoring (0.45--0.54). No variant is above chance: one-sided $p\geq0.78$ for own-report and $p\geq0.43$ for the concept test.}
 \label{tab:dream}
 \end{table}
 
 Hub removal repaired the collapse but did not produce above-chance matching (Table~\ref{tab:dream}, Fig.~\ref{fig:main}). With decoder B, the awake single-trial text effect is $+0.128$. The hub-corrected dream estimate (colz) is $-0.031$, with a standard error of about 0.023 from the permutation null. The upper limit of its 95\% confidence interval is therefore about $+0.014$, so transfer is below about 10\% of the awake effect. The test was adequately powered: had dreams carried half the awake effect ($+0.064$), the expected $z$ with $n=155$ would be about 2.8.
 
-\begin{figure}[h]
+\begin{figure}[t]
 \centering
 \includegraphics[width=0.75\linewidth]{figures/fig1_awake_vs_dream.png}
 \caption{Awake single-trial text decoding in unseen people versus dream own-report matching (hub-corrected). A stronger awake decoder does not produce a dream signal.}
@@ -155,9 +156,9 @@ Every hub-corrected variant fell slightly below chance. We wrote a plan before t
 \begin{itemize}
 \item \textbf{The dip is weak.} Against the global null, the deviations range from $-0.009$ to $-0.047$, with two-sided $p=0.04$--$0.18$. None survives correction across configurations.
 \item \textbf{Decoder A: nuisance structure explains most of the dip.} Non-own pairs sharing an awakening protocol were less similar than pairs that did not ($-0.27$ to $-0.28$ SD). Same-participant pairs were also less similar ($-0.06$ to $-0.07$ SD), and within-participant shuffles lowered the null mean itself to 0.475--0.485. Removing group means for stage, protocol, report length and participant from both embeddings moved the estimate from 0.453--0.459 to 0.486.
-\item \textbf{Decoder B: the dip is unexplained but within chance.} Stratified nulls stayed at about 0.49--0.50, and residualizing left the estimate near 0.46 (two-sided $p=0.06$--$0.18$).
+\item \textbf{Decoder B: the dip is unexplained but within chance.} Stratified nulls stayed at about 0.49--0.50, and residualizing left the estimate near 0.46 (global two-sided $p=0.08$--$0.18$).
 \item \textbf{Band power and report length.} Per-dream scores were unrelated to report length and to delta, theta, alpha and sigma power. For decoder A only, scores correlated with posterior beta power ($\rho=-0.19$ to $-0.22$, uncorrected $p=0.02$ and 0.007).
-\item \textbf{No hidden positive transfer.} No residualized or stratified analysis showed above-chance transfer (all $p_{\text{above}}\geq0.73$).
+\item \textbf{No hidden positive transfer.} No residualized or stratified analysis showed above-chance transfer (all one-sided $p_{\text{above}}\geq0.72$).
 \end{itemize}
 
 \section{Discussion}
@@ -187,17 +188,17 @@ Every hub-corrected variant fell slightly below chance. We wrote a plan before t
 \item Align awake and sleep domains explicitly, as in SI-SD~\citep{sisd2023}.
 \end{itemize}
 
-\paragraph{Limitations.} We used one dream dataset and four LOSO folds for the awake evaluation. Exploratory analyses beyond the primary test were post hoc, although each is reported in full regardless of outcome.
+\paragraph{Limitations.} We used one dream dataset and four LOSO folds for the awake evaluation. The primary analysis was specified in the project log before the dream data were analysed, but it was not lodged in a public registry, so its timing cannot be independently verified. Exploratory analyses beyond the primary test were post hoc, although each is reported in full regardless of outcome.
 
 \section*{Data and code availability}
-All code, trained decoders, logs and per-dream outputs are available at \url{https://github.com/ibrahimgulbutt/dream-decoding-eeg}. The pre-registered analysis plan and every result appear in order in the repository's \texttt{RESEARCH.md}. The data are public: THINGS-EEG2 on OSF and Zhang \& Wamsley 2019 on figshare, both under CC-BY 4.0.
+All code, trained decoders, logs and per-dream outputs are available at \url{https://github.com/ibrahimgulbutt/dream-decoding-eeg}. The pre-specified analysis plan and every result appear in order in the repository's \texttt{RESEARCH.md}. The data are public: THINGS-EEG2 on OSF and Zhang \& Wamsley 2019 on figshare, both under CC-BY 4.0.
 
 \section*{Acknowledgements}
-I thank the authors of THINGS-EEG2 and of the Zhang \& Wamsley dataset and the DREAM database for making their data openly available. Code development and analysis were assisted by an AI coding assistant (Claude, Anthropic); all results were checked by the author, who takes full responsibility for the content. Computation used free Kaggle GPU sessions.
+We thank the authors of THINGS-EEG2 and of the Zhang \& Wamsley dataset and the DREAM database for making their data openly available. Code development and analysis were assisted by an AI coding assistant (Claude, Anthropic); all results were checked by the author, who takes full responsibility for the content. Computation used free Kaggle GPU sessions.
 
 \begin{thebibliography}{99}\small
 \bibitem{horikawa2013} T.~Horikawa, M.~Tamaki, Y.~Miyawaki, Y.~Kamitani. Neural decoding of visual imagery during sleep. \emph{Science} 340(6132):639--642, 2013.
-\bibitem{sisd2023} SI-SD: Sleep interpreter through awake-guided cross-subject semantic decoding (earlier title: Universal Sleep Decoder). arXiv:2309.16457, 2023--2024.
+\bibitem{sisd2023} H.~Zheng, Z.-T.~Chen, H.-T.~Wang, J.-Y.~Zhou, L.~Zheng, P.-Y.~Lin, Y.-Z.~Liu. SI-SD: Sleep interpreter through awake-guided cross-subject semantic decoding. arXiv:2309.16457, 2023 (v3 2024; earlier title: Universal Sleep Decoder).
 \bibitem{song2024nice} Y.~Song, B.~Liu, X.~Li, N.~Shi, Y.~Wang, X.~Gao. Decoding natural images from EEG for object recognition. \emph{ICLR}, 2024.
 \bibitem{li2024atm} D.~Li, C.~Wei, S.~Li, J.~Zou, Q.~Liu. Visual decoding and reconstruction via EEG embeddings with guided diffusion. \emph{NeurIPS}, 2024.
 \bibitem{radford2021clip} A.~Radford et~al. Learning transferable visual models from natural language supervision. \emph{ICML}, 2021.

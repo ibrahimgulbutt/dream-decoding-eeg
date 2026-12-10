@@ -1,16 +1,16 @@
 # Can an awake EEG decoder read dreams?
 
-**Short answer: not with today's EEG-to-CLIP decoders. We ran a pre-registered, well-powered test and found no transfer.**
+**Short answer: not with today's EEG-to-CLIP decoders. We ran a pre-specified, well-powered test and found no transfer.**
 
 We trained EEG→CLIP decoders on awake EEG (people viewing ~16,500 object images) and applied them, **with no sleep training at all**, to the last 30 s of EEG before 155 dream awakenings. We then asked whether each dream's decoded vector sits closer to *that dream's own report* than to other reports.
 
 ![Awake vs dream results](figures/fig1_awake_vs_dream.png)
 
-🎬 **2-minute explainer video:** [video/dream_decoding_explainer.mp4](video/dream_decoding_explainer.mp4)
+📄 **Paper (PDF):** [paper/Butt_2026_awake_EEG_decoders_dreams.pdf](paper/Butt_2026_awake_EEG_decoders_dreams.pdf) · 🎬 **2-minute explainer video:** [video/dream_decoding_explainer.mp4](video/dream_decoding_explainer.mp4)
 
 ## Key findings
 
-1. **Pre-registered primary test: null.** Own-report percentile **0.496** (chance 0.5); within-subject 0.501, p = 0.45.
+1. **Pre-specified primary test: null.** Own-report percentile **0.496** (chance 0.5); within-subject 0.501, p = 0.45.
 2. **Awake decoders collapse on sleep EEG.** They give nearly the same answer for every dream: "knitting needle" was the top concept for 50 % of dreams. Awake single trials don't collapse, so the problem is sleep-specific. Averaging EEG windows makes it worse.
 3. **Hub removal fixes the collapse** (3 → ~130 distinct answers across 155 dreams), but matching stays at chance.
 4. **A stronger decoder doesn't help on dreams.** It was trained on single trials, with augmentation, channel attention and a CLIP-text objective. It raised the awake single-trial, unseen-person text effect from **0.546 to 0.628** (2.8× more signal above chance), yet dreams still scored **0.46–0.49**.
@@ -34,7 +34,7 @@ We trained EEG→CLIP decoders on awake EEG (people viewing ~16,500 object image
 | `notebooks/step2_things_eeg_clip/` | Decoder A: NICE-style encoder, intra-subject + leave-one-subject-out evaluation |
 | `notebooks/step2b_single_trial_control/` | Positive control: single-trial decoding in unseen people; averaging → hub collapse |
 | `notebooks/step2c_strong_decoder/` | Decoder B: single-trial training, augmentation, channel attention, CLIP-text loss |
-| `notebooks/step3_dream_transfer/` | **Pre-registered** wake→dream test (primary analysis frozen in `RESEARCH.md` §4b) |
+| `notebooks/step3_dream_transfer/` | **Pre-specified** wake→dream test (primary analysis frozen in `RESEARCH.md` §4b) |
 | `notebooks/step3b_dream_fixes/` | Exploratory: hub removal (center / colz / per-window), AdaBN, fixed concept matcher |
 | `notebooks/step3c_confound_check/` | Exploratory: stratified nulls, residualized embeddings, band power (plan in §4c) |
 | `results/` | Logs, JSON results, per-dream CSVs, trained decoders (`.pt`) |
@@ -72,7 +72,7 @@ Preprint coming soon. Until then:
 ```bibtex
 @misc{butt2026dreamdecoding,
   author = {Butt, Ibrahim Gul},
-  title  = {Awake EEG-to-CLIP decoders do not transfer to dream reports: a pre-registered, well-powered null result},
+  title  = {Awake EEG-to-CLIP decoders do not transfer to dream reports: a pre-specified, well-powered null result},
   year   = {2026},
   howpublished = {\url{https://github.com/ibrahimgulbutt/dream-decoding-eeg}}
 }
